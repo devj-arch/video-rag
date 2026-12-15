@@ -28,6 +28,14 @@ class Settings(BaseSettings):
     qdrant_url: str = "http://localhost:6333"
     qdrant_collection: str = "chunks"
 
+    # Answer generation (step 3)
+    llm_provider: str = "ollama"
+    llm_model: str = "qwen2.5:14b"
+    ollama_url: str = "http://localhost:11434"
+    llm_num_ctx: int = 8192  # Ollama silently truncates prompts longer than this
+    llm_temperature: float = 0.0
+    llm_max_tokens: int = 768
+
     def video_dir(self, video_id: str) -> Path:
         return self.data_dir / video_id
 
