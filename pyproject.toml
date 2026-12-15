@@ -1,0 +1,33 @@
+[project]
+name = "videorag"
+version = "0.1.0"
+description = "Ask Your Videos: local RAG over video transcripts with timestamped citations"
+readme = "README.md"
+authors = [
+    { name = "Dev Joshi", email = "devjoshi.inquire1@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mlx-whisper>=0.4.3",
+    "pydantic-settings>=2.16.4",
+    "qdrant-client>=1.20.0",
+    "sentence-transformers>=6.3.0",
+    "typer>=0.29.3",
+    "yt-dlp>=2026.12.6",
+]
+
+[project.scripts]
+videorag = "videorag.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100

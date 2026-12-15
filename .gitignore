@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+# pipeline outputs and local media (large, regenerable)
+data/
+test-vids/
+qdrant_storage/
+
+CLAUDE.md
