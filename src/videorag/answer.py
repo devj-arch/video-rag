@@ -120,6 +120,12 @@ def extract_citations(text: str, sources: list[Source]) -> tuple[list[Source], l
     return cited, unknown
 
 
+def is_refusal(text: str, cited: list[Source]) -> bool:
+    """The model refused if it used the refusal phrase and cited nothing. (A bare equality check
+    would miss "The videos don't discuss X. Not covered in these videos.")"""
+    return REFUSAL.rstrip(".").lower() in text.lower() and not cited
+
+
 def build_user_message(question: str, sources: list[Source]) -> str:
     return f"{format_sources(sources)}\n\nQuestion: {question}"
 
@@ -134,6 +140,6 @@ def generate_answer(question: str, hits: list[models.ScoredPoint], llm: LLM) -> 
         sources=sources,
         cited=cited,
         unknown_ids=unknown,
-        refused=result.text.strip().rstrip(".").lower() == REFUSAL.rstrip(".").lower(),
+        refused=is_refusal(result.text, cited),
         llm=result,
     )

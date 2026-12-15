@@ -1,6 +1,6 @@
 """Spec for prompt formatting and citation parsing. These define the behaviour; make them pass."""
 
-from videorag.answer import Source, extract_citations, format_sources
+from videorag.answer import Source, extract_citations, format_sources, is_refusal
 
 
 def src(i: int, start: float = 0.0, end: float = 30.0, text: str = "hello", title: str = "T"):
@@ -82,3 +82,17 @@ class TestExtractCitations:
 
     def test_lowercase_and_non_bracketed_ignored(self):
         assert extract_citations("see [s1] or S2 or (S3)", SRCS) == ([], [])
+
+
+class TestIsRefusal:
+    def test_exact_phrase(self):
+        assert is_refusal("Not covered in these videos.", [])
+
+    def test_phrase_with_preamble(self):
+        assert is_refusal("The videos never mention JWTs. Not covered in these videos", [])
+
+    def test_phrase_with_citations_is_a_partial_answer(self):
+        assert not is_refusal("X is Y [S1]. The rest is not covered in these videos.", [src(1)])
+
+    def test_ordinary_answer(self):
+        assert not is_refusal("RBI issues notes [S1].", [src(1)])

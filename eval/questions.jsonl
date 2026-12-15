@@ -54,3 +54,9 @@
 {"id": "ch-09", "question": "What happened to the speaker's rating after abandoning the Italian for the meme opening?", "video_id": "QCWKAQO5eQE", "gold": [[367.1, 386.6]], "kind": "fact"}
 {"id": "neg-ch-01", "question": "Which opening did Bobby Fischer play to win the 1972 world championship?", "video_id": "", "gold": [], "answerable": false, "kind": "unanswerable"}
 {"id": "neg-ch-02", "question": "What is the engine evaluation of the Danish Gambit?", "video_id": "", "gold": [], "answerable": false, "kind": "unanswerable"}
+{"id": "off-01", "question": "What is a good recipe for pasta carbonara?", "video_id": "", "gold": [], "answerable": false, "kind": "off-topic"}
+{"id": "off-02", "question": "Who won the 2022 FIFA World Cup?", "video_id": "", "gold": [], "answerable": false, "kind": "off-topic"}
+{"id": "off-03", "question": "How do I change a flat tyre?", "video_id": "", "gold": [], "answerable": false, "kind": "off-topic"}
+{"id": "off-04", "question": "What is the capital of Australia?", "video_id": "", "gold": [], "answerable": false, "kind": "off-topic"}
+{"id": "off-05", "question": "Explain how transformers use attention.", "video_id": "", "gold": [], "answerable": false, "kind": "off-topic"}
+{"id": "off-06", "question": "What's the weather tomorrow?", "video_id": "", "gold": [], "answerable": false, "kind": "off-topic"}
