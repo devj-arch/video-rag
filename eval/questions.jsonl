@@ -1,0 +1,56 @@
+{"id": "hs-01", "question": "Who issues the one rupee coin in India?", "video_id": "local-e12d9bb98f9f", "gold": [[23.5, 28.6]], "kind": "fact"}
+{"id": "hs-02", "question": "What happens to lending when banks have to keep more money in reserve?", "video_id": "local-e12d9bb98f9f", "gold": [[89.3, 98.5]], "kind": "concept"}
+{"id": "hs-03", "question": "What is the repo rate?", "video_id": "local-e12d9bb98f9f", "gold": [[98.5, 103.7]], "kind": "asr-noise"}
+{"id": "hs-04", "question": "How does a change in policy rate eventually reach inflation?", "video_id": "local-e12d9bb98f9f", "gold": [[122.5, 147.1]], "kind": "paraphrase"}
+{"id": "neg-01", "question": "What did the speaker say about cryptocurrency regulation?", "video_id": "", "gold": [], "answerable": false, "kind": "unanswerable"}
+{"id": "arch-01", "question": "Do I need to watch this lecture to be able to build the app?", "video_id": "local-f91e150bcc49", "gold": [[20, 57]], "kind": "fact"}
+{"id": "arch-02", "question": "Why does the browser hold back cookies when a page calls an API living on a different port?", "video_id": "local-f91e150bcc49", "gold": [[398, 475]], "kind": "concept"}
+{"id": "arch-03", "question": "Which kind of session mechanism did the instructor pick for logged-in users, and what did he avoid having to deal with by doing so?", "video_id": "local-f91e150bcc49", "gold": [[320, 349], [627, 636]], "kind": "fact"}
+{"id": "arch-04", "question": "How does the development proxy make the browser happy about cookies when the API actually runs elsewhere?", "video_id": "local-f91e150bcc49", "gold": [[520, 574]], "kind": "concept"}
+{"id": "arch-05", "question": "What is CORS and what situation triggers it?", "video_id": "local-f91e150bcc49", "gold": [[702, 732]], "kind": "asr-noise"}
+{"id": "arch-06", "question": "Why do cross-origin and cookie problems vanish after deploying to Heroku?", "video_id": "local-f91e150bcc49", "gold": [[880, 909]], "kind": "concept"}
+{"id": "arch-07", "question": "Why might a company with a big dedicated backend team prefer not to bundle the UI and API together?", "video_id": "local-f91e150bcc49", "gold": [[228, 254]], "kind": "paraphrase"}
+{"id": "arch-08", "question": "Which file tells the dev server which paths to forward to the API?", "video_id": "local-f91e150bcc49", "gold": [[1138, 1153]], "kind": "fact"}
+{"id": "arch-09", "question": "What happens to the user's original request while the proxy is talking to the API on their behalf?", "video_id": "local-f91e150bcc49", "gold": [[1161, 1213]], "kind": "concept"}
+{"id": "arch-10", "question": "Why does Google send the user back to port 3000 after login instead of the API's port?", "video_id": "local-f91e150bcc49", "gold": [[1044, 1079], [1282, 1320]], "kind": "concept"}
+{"id": "arch-11", "question": "Where does the user end up once the API has finished logging them in?", "video_id": "local-f91e150bcc49", "gold": [[1440, 1475]], "kind": "fact"}
+{"id": "arch-12", "question": "Why is the callback route still forwarded by the create-react-app proxy even though it has extra path segments after /auth/google?", "video_id": "local-f91e150bcc49", "gold": [[1372, 1394]], "kind": "asr-noise"}
+{"id": "arch-13", "question": "What changes in the login flow in production compared to development?", "video_id": "local-f91e150bcc49", "gold": [[1511, 1617]], "kind": "concept"}
+{"id": "arch-14", "question": "What example of two unrelated sites does the instructor use to explain cross-site requests?", "video_id": "local-f91e150bcc49", "gold": [[476, 500]], "kind": "fact"}
+{"id": "arch-15", "question": "If I type a link like /auth/google with no domain, how does the browser know which server to contact?", "video_id": "local-f91e150bcc49", "gold": [[1044, 1079], [1096, 1115]], "kind": "paraphrase"}
+{"id": "neg-arch-01", "question": "How are JSON web tokens signed and verified in this app?", "video_id": "", "gold": [], "answerable": false, "kind": "unanswerable"}
+{"id": "neg-arch-02", "question": "Which database stores the user profiles after sign-in?", "video_id": "", "gold": [], "answerable": false, "kind": "unanswerable"}
+{"id": "hs-05", "question": "Under which act does the central bank oversee foreign currency dealings, and when was it enacted?", "video_id": "local-e12d9bb98f9f", "gold": [[42.9, 52.7]], "kind": "fact"}
+{"id": "hs-06", "question": "What percentages are quoted for the two reserve requirements at present?", "video_id": "local-e12d9bb98f9f", "gold": [[83.9, 89.3]], "kind": "fact"}
+{"id": "hs-07", "question": "Where do ordinary banks turn when they run short of funds?", "video_id": "local-e12d9bb98f9f", "gold": [[37.9, 42.4]], "kind": "paraphrase"}
+{"id": "hs-08", "question": "What effect does the central bank purchasing government bonds have on liquidity in the system?", "video_id": "local-e12d9bb98f9f", "gold": [[114.4, 121.8]], "kind": "paraphrase"}
+{"id": "hs-09", "question": "Why do borrowers end up paying more when the central bank raises the rate it charges banks?", "video_id": "local-e12d9bb98f9f", "gold": [[104.3, 110.7]], "kind": "concept"}
+{"id": "hs-10", "question": "Apart from printing notes, what services does the central bank provide to the state?", "video_id": "local-e12d9bb98f9f", "gold": [[28.6, 36.9]], "kind": "paraphrase"}
+{"id": "hs-11", "question": "What is OMO?", "video_id": "local-e12d9bb98f9f", "gold": [[111.3, 121.8]], "kind": "asr-noise"}
+{"id": "hs-12", "question": "Who is giving this talk and what is it about?", "video_id": "local-e12d9bb98f9f", "gold": [[0.0, 5.0]], "kind": "fact"}
+{"id": "hs-13", "question": "What is SLR and what can banks hold to satisfy it?", "video_id": "local-e12d9bb98f9f", "gold": [[69.3, 83.5]], "kind": "asr-noise"}
+{"id": "neg-02", "question": "What is the repo rate set at right now, as a percentage?", "video_id": "", "gold": [], "answerable": false, "kind": "unanswerable"}
+{"id": "sp-01", "question": "Who can get the hardcover edition with colour illustrations, and where is it sold?", "video_id": "CYpT2EtlPqY", "gold": [[578.1, 602.1]], "kind": "fact"}
+{"id": "sp-02", "question": "Why does the author avoid exclamation marks in his storytelling?", "video_id": "CYpT2EtlPqY", "gold": [[675.1, 706.2]], "kind": "concept"}
+{"id": "sp-03", "question": "How was the artwork for the book cover made?", "video_id": "CYpT2EtlPqY", "gold": [[930.7, 945.2], [2580.8, 2593.0]], "kind": "fact"}
+{"id": "sp-04", "question": "Why did the first sage Pulaha approached refuse to hand over the hymn?", "video_id": "CYpT2EtlPqY", "gold": [[1736.8, 1776.7]], "kind": "paraphrase"}
+{"id": "sp-05", "question": "Whose names are recorded as the seers of the seventh section, and who is named when the mantra's origin is invoked?", "video_id": "CYpT2EtlPqY", "gold": [[2422.7, 2450.9]], "kind": "fact"}
+{"id": "sp-06", "question": "How many verses did Durvasa bring forth, and did anyone invoke more than him?", "video_id": "CYpT2EtlPqY", "gold": [[4360.1, 4381.0]], "kind": "fact"}
+{"id": "sp-07", "question": "Why would Atri not teach his own son the hymn even after the son had found peace?", "video_id": "CYpT2EtlPqY", "gold": [[3971.9, 4017.1]], "kind": "paraphrase"}
+{"id": "sp-08", "question": "What stopped the sage from ending his life by the river?", "video_id": "CYpT2EtlPqY", "gold": [[3474.1, 3573.2]], "kind": "paraphrase"}
+{"id": "sp-09", "question": "Who was Kandali's father, and which famous warrior sage came from his line?", "video_id": "CYpT2EtlPqY", "gold": [[3145.8, 3163.7]], "kind": "asr-noise"}
+{"id": "sp-10", "question": "Where is the verse beginning 'drapey andhasaspate daridran neelalohita' chanted?", "video_id": "CYpT2EtlPqY", "gold": [[2006.2, 2039.5]], "kind": "asr-noise"}
+{"id": "sp-11", "question": "At what point does Vishnu make Durvasa recite 'namaste rudra manyave'?", "video_id": "CYpT2EtlPqY", "gold": [[3601.5, 3680.6]], "kind": "asr-noise"}
+{"id": "neg-sp-01", "question": "What is the price of the limited edition hardcover?", "video_id": "", "gold": [], "answerable": false, "kind": "unanswerable"}
+{"id": "neg-sp-02", "question": "How many copies of the limited edition were printed?", "video_id": "", "gold": [], "answerable": false, "kind": "unanswerable"}
+{"id": "ch-01", "question": "Which grandmaster made the king-walk meme opening famous, and what rating milestone did he reach with it?", "video_id": "QCWKAQO5eQE", "gold": [[44.7, 54.7]], "kind": "fact"}
+{"id": "ch-02", "question": "Which checkmate arrives sooner than any other from the starting position?", "video_id": "QCWKAQO5eQE", "gold": [[101.7, 112.8]], "kind": "paraphrase"}
+{"id": "ch-03", "question": "What is Black's main idea in the Najdorf?", "video_id": "QCWKAQO5eQE", "gold": [[116.8, 141.5]], "kind": "asr-noise"}
+{"id": "ch-04", "question": "Why do games against the Caro-Kann tend to last a long time?", "video_id": "QCWKAQO5eQE", "gold": [[528.7, 545.0]], "kind": "asr-noise"}
+{"id": "ch-05", "question": "What is the Pirc defense and what is its drawback?", "video_id": "QCWKAQO5eQE", "gold": [[654.3, 672.0]], "kind": "asr-noise"}
+{"id": "ch-06", "question": "What is the R\u00e9ti opening?", "video_id": "QCWKAQO5eQE", "gold": [[544.9, 576.2]], "kind": "asr-noise"}
+{"id": "ch-07", "question": "How can the English opening be used to steer an opponent into a line you actually want?", "video_id": "QCWKAQO5eQE", "gold": [[402.9, 425.8]], "kind": "concept"}
+{"id": "ch-08", "question": "What did Nepomniachtchi's choice of opening do to Carlsen in the 2021 championship?", "video_id": "QCWKAQO5eQE", "gold": [[295.8, 312.4]], "kind": "asr-noise"}
+{"id": "ch-09", "question": "What happened to the speaker's rating after abandoning the Italian for the meme opening?", "video_id": "QCWKAQO5eQE", "gold": [[367.1, 386.6]], "kind": "fact"}
+{"id": "neg-ch-01", "question": "Which opening did Bobby Fischer play to win the 1972 world championship?", "video_id": "", "gold": [], "answerable": false, "kind": "unanswerable"}
+{"id": "neg-ch-02", "question": "What is the engine evaluation of the Danish Gambit?", "video_id": "", "gold": [], "answerable": false, "kind": "unanswerable"}
