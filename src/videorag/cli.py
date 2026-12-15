@@ -7,6 +7,8 @@ from videorag.chunking import stage_chunk
 from videorag.config import get_settings
 from videorag.index import QdrantUnavailable, get_client, stage_index
 from videorag.index import search as dense_search
+from videorag.models import fmt_ts
+from videorag.providers.llm import LLMUnavailable
 
 app = typer.Typer(help="Ask Your Videos: local RAG over video transcripts.", no_args_is_help=True)
 
@@ -16,19 +18,13 @@ def _root() -> None:
     """Keeps typer in multi-command mode even while there is only one command."""
 
 
-def _fmt(t: float) -> str:
-    t = int(t)
-    h, m, s = t // 3600, t % 3600 // 60, t % 60
-    return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
-
-
 @app.command()
 def ingest(source: str = typer.Argument(..., help="YouTube URL or path to a local video/audio file")):
     """Download/extract audio and transcribe it (cached under data/<video_id>/)."""
     settings = get_settings()
 
     meta = ing.resolve(source, settings)
-    dur = f" ({_fmt(meta.duration_s)})" if meta.duration_s else ""
+    dur = f" ({fmt_ts(meta.duration_s)})" if meta.duration_s else ""
     typer.echo(f"[resolve]    {meta.video_id}  {meta.title!r}{dur}")
 
     t0 = time.perf_counter()
@@ -81,13 +77,51 @@ def search(
         p = h.payload
         text = p["text"] if full else (p["text"][:280] + ("…" if len(p["text"]) > 280 else ""))
         typer.secho(f"#{rank}  score={h.score:.3f}  {p['title']}", bold=True)
-        typer.echo(f"    [{_fmt(p['start_s'])} – {_fmt(p['end_s'])}]  {p['url']}")
+        typer.echo(f"    [{fmt_ts(p['start_s'])} – {fmt_ts(p['end_s'])}]  {p['url']}")
         typer.echo(f"    {text}\n")
+
+
+@app.command()
+def ask(
+    question: str = typer.Argument(..., help="Natural-language question"),
+    k: int = typer.Option(5, "--k", "-k", help="Number of chunks given to the LLM"),
+    video: str | None = typer.Option(None, "--video", help="Restrict to one video_id"),
+    show_sources: bool = typer.Option(False, "--show-sources", help="Also list uncited sources"),
+):
+    """Answer a question from the videos, citing timestamps (retrieval + local LLM)."""
+    from videorag.answer import generate_answer
+    from videorag.providers.embedder import get_embedder
+    from videorag.providers.llm import get_llm
+
+    settings = get_settings()
+    client = get_client(settings)
+    embedder = get_embedder(settings)
+    hits = dense_search(question, k, settings, embedder, video_id=video, client=client)
+    ans = generate_answer(question, hits, get_llm(settings))
+
+    typer.echo(f"\n{ans.text}\n")
+    if ans.cited:
+        typer.secho("Sources", bold=True)
+        for s in ans.cited:
+            typer.echo(f"  [{s.sid}] {s.title}  {fmt_ts(s.start_s)}-{fmt_ts(s.end_s)}  {s.url}")
+    if ans.unknown_ids:
+        typer.secho(f"  warning: cited unknown sources {ans.unknown_ids}", fg="yellow")
+    if show_sources:
+        typer.secho("Retrieved", bold=True)
+        for s in ans.sources:
+            typer.echo(f"  [{s.sid}] score={s.score:.3f}  {s.title}  {fmt_ts(s.start_s)}  {s.url}")
+    if ans.llm:
+        r = ans.llm
+        typer.secho(
+            f"\n{r.model}: {r.prompt_tokens} prompt + {r.completion_tokens} completion tokens, "
+            f"{r.latency_s:.1f}s",
+            dim=True,
+        )
 
 
 def main() -> None:
     try:
         app()
-    except QdrantUnavailable as e:
+    except (QdrantUnavailable, LLMUnavailable) as e:
         typer.secho(f"error: {e}", fg="red", err=True)
         raise SystemExit(1) from None
