@@ -4,11 +4,13 @@ The model cites short source ids ([S1], [S2]) rather than timestamps: ids are ea
 and easy for us to validate, and we map each valid id back to the exact deep link ourselves.
 """
 
+import html
 import re
 from dataclasses import dataclass
 
 from qdrant_client import models
 
+from videorag.models import fmt_ts
 from videorag.providers.llm import LLM, LLMResult
 
 REFUSAL = "Not covered in these videos."
@@ -74,15 +76,22 @@ def format_sources(sources: list[Source]) -> str:
         chunk text
         </source>
 
-    `time` uses models.fmt_ts for start and end. Because transcripts are untrusted, a source must
-    not be able to break out of its block: escape &, <, > in the text and &, <, >, " in the title
-    (html.escape does exactly this; check its `quote` argument).
+    Transcripts are untrusted, so a source must not be able to break out of its block: the text
+    has &, <, > escaped; the title (an attribute value) additionally has quotes escaped.
     """
-    # TODO: implement
-    raise NotImplementedError
+    blocks = [
+        (
+            f'<source id="{s.sid}" video="{html.escape(s.title, quote=True)}" '
+            f'time="{fmt_ts(s.start_s)}-{fmt_ts(s.end_s)}">\n'
+            f"{html.escape(s.text, quote=False)}\n"
+            "</source>"
+        )
+        for s in sources
+    ]
+    return "\n\n".join(blocks)
 
 
-_CITATION = re.compile(r"TODO")  # TODO: replace with a pattern for [S1], [S1, S3], [S1][S2]
+_CITATION = re.compile(r"\[\s*(S\d+(?:\s*,\s*S\d+)*)\s*\]")
 
 
 def extract_citations(text: str, sources: list[Source]) -> tuple[list[Source], list[str]]:
@@ -91,11 +100,24 @@ def extract_citations(text: str, sources: list[Source]) -> tuple[list[Source], l
     Returns (cited, unknown_ids):
       cited       - Sources whose id was cited, deduplicated, in order of FIRST appearance
       unknown_ids - cited ids that are not among `sources` (e.g. "S9"), deduplicated, in order
-    Accept "[S1]", "[S1][S3]" and "[S1, S3]" (comma-separated inside one bracket pair). Ids are
-    case-sensitive: only an uppercase S counts.
+    Accepts "[S1]", "[S1][S3]", "[S1, S3]"; ids are case-sensitive.
     """
-    # TODO: implement
-    raise NotImplementedError
+    by_id = {s.sid: s for s in sources}
+    cited: list[Source] = []
+    unknown: list[str] = []
+    seen: set[str] = set()
+
+    for match in _CITATION.finditer(text):
+        for sid in re.findall(r"S\d+", match.group(1)):
+            if sid in seen:
+                continue
+            seen.add(sid)
+            if sid in by_id:
+                cited.append(by_id[sid])
+            else:
+                unknown.append(sid)
+
+    return cited, unknown
 
 
 def build_user_message(question: str, sources: list[Source]) -> str:
