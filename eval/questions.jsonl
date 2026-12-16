@@ -27,7 +27,7 @@
 {"id": "hs-09", "question": "Why do borrowers end up paying more when the central bank raises the rate it charges banks?", "video_id": "local-e12d9bb98f9f", "gold": [[104.3, 110.7]], "kind": "concept"}
 {"id": "hs-10", "question": "Apart from printing notes, what services does the central bank provide to the state?", "video_id": "local-e12d9bb98f9f", "gold": [[28.6, 36.9]], "kind": "paraphrase"}
 {"id": "hs-11", "question": "What is OMO?", "video_id": "local-e12d9bb98f9f", "gold": [[111.3, 121.8]], "kind": "asr-noise"}
-{"id": "hs-12", "question": "Who is giving this talk and what is it about?", "video_id": "local-e12d9bb98f9f", "gold": [[0.0, 5.0]], "kind": "fact"}
+{"id": "hs-12", "question": "Who gives the talk on central banking and monetary policy?", "video_id": "local-e12d9bb98f9f", "gold": [[0.0, 5.0]], "kind": "fact"}
 {"id": "hs-13", "question": "What is SLR and what can banks hold to satisfy it?", "video_id": "local-e12d9bb98f9f", "gold": [[69.3, 83.5]], "kind": "asr-noise"}
 {"id": "neg-02", "question": "What is the repo rate set at right now, as a percentage?", "video_id": "", "gold": [], "answerable": false, "kind": "unanswerable"}
 {"id": "sp-01", "question": "Who can get the hardcover edition with colour illustrations, and where is it sold?", "video_id": "CYpT2EtlPqY", "gold": [[578.1, 602.1]], "kind": "fact"}
@@ -37,7 +37,7 @@
 {"id": "sp-05", "question": "Whose names are recorded as the seers of the seventh section, and who is named when the mantra's origin is invoked?", "video_id": "CYpT2EtlPqY", "gold": [[2422.7, 2450.9]], "kind": "fact"}
 {"id": "sp-06", "question": "How many verses did Durvasa bring forth, and did anyone invoke more than him?", "video_id": "CYpT2EtlPqY", "gold": [[4360.1, 4381.0]], "kind": "fact"}
 {"id": "sp-07", "question": "Why would Atri not teach his own son the hymn even after the son had found peace?", "video_id": "CYpT2EtlPqY", "gold": [[3971.9, 4017.1]], "kind": "paraphrase"}
-{"id": "sp-08", "question": "What stopped the sage from ending his life by the river?", "video_id": "CYpT2EtlPqY", "gold": [[3474.1, 3573.2]], "kind": "paraphrase"}
+{"id": "sp-08", "question": "What stopped the sage from ending his life by the river?", "video_id": "CYpT2EtlPqY", "gold": [[3474.1, 3573.2], [3631.5, 3685.6]], "kind": "paraphrase"}
 {"id": "sp-09", "question": "Who was Kandali's father, and which famous warrior sage came from his line?", "video_id": "CYpT2EtlPqY", "gold": [[3145.8, 3163.7]], "kind": "asr-noise"}
 {"id": "sp-10", "question": "Where is the verse beginning 'drapey andhasaspate daridran neelalohita' chanted?", "video_id": "CYpT2EtlPqY", "gold": [[2006.2, 2039.5]], "kind": "asr-noise"}
 {"id": "sp-11", "question": "At what point does Vishnu make Durvasa recite 'namaste rudra manyave'?", "video_id": "CYpT2EtlPqY", "gold": [[3601.5, 3680.6]], "kind": "asr-noise"}

@@ -1,0 +1,3280 @@
+{
+  "tag": "qwen14b-k5-v3",
+  "git": "90ed8e7",
+  "questions": "/Users/devj/code/video-rag/eval/questions.jsonl",
+  "config": {
+    "llm_model": "qwen2.5:14b",
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "k": 5,
+    "min_overlap_s": 3.0,
+    "llm_temperature": 0.0,
+    "llm_num_ctx": 8192
+  },
+  "refusal": {
+    "refusal_recall": 1.0,
+    "false_refusal_rate": 0.16666666666666666,
+    "n_answerable": 48,
+    "n_unanswerable": 14
+  },
+  "citations": {
+    "n_answered": 40,
+    "cited_any": 1.0,
+    "citation_hit": 0.925,
+    "citation_precision": 0.8166666666666667,
+    "invalid_rate": 0.0
+  },
+  "per_question": [
+    {
+      "id": "hs-01",
+      "kind": "fact",
+      "answerable": true,
+      "question": "Who issues the one rupee coin in India?",
+      "answer": "The Rupee 1 coins are issued by the government, not the Reserve Bank of India [S1].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-e12d9bb98f9f",
+          "t": "0:00",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-e12d9bb98f9f",
+          0,
+          0.657
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          3726,
+          0.558
+        ],
+        [
+          "S3",
+          "CYpT2EtlPqY",
+          2803,
+          0.554
+        ],
+        [
+          "S4",
+          "local-e12d9bb98f9f",
+          43,
+          0.552
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          572,
+          0.547
+        ]
+      ],
+      "prompt_tokens": 1284,
+      "completion_tokens": 23,
+      "latency_s": 14.76
+    },
+    {
+      "id": "hs-02",
+      "kind": "concept",
+      "answerable": true,
+      "question": "What happens to lending when banks have to keep more money in reserve?",
+      "answer": "When banks are required to keep more money in reserve, they have less money available to lend, which reduces the credit in the economy [S2].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S2",
+          "video_id": "local-e12d9bb98f9f",
+          "t": "0:42",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-e12d9bb98f9f",
+          94,
+          0.763
+        ],
+        [
+          "S2",
+          "local-e12d9bb98f9f",
+          43,
+          0.71
+        ],
+        [
+          "S3",
+          "local-e12d9bb98f9f",
+          0,
+          0.685
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          4566,
+          0.518
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          956,
+          0.514
+        ]
+      ],
+      "prompt_tokens": 1233,
+      "completion_tokens": 31,
+      "latency_s": 8.34
+    },
+    {
+      "id": "hs-03",
+      "kind": "asr-noise",
+      "answerable": true,
+      "question": "What is the repo rate?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          1088,
+          0.575
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          1477,
+          0.555
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          1531,
+          0.547
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          1326,
+          0.545
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1039,
+          0.539
+        ]
+      ],
+      "prompt_tokens": 1466,
+      "completion_tokens": 7,
+      "latency_s": 7.92
+    },
+    {
+      "id": "hs-04",
+      "kind": "paraphrase",
+      "answerable": true,
+      "question": "How does a change in policy rate eventually reach inflation?",
+      "answer": "A change in the policy rate, such as the Rapport rate, initiates the Monetary Transmission Mechanism. This mechanism causes banks to adjust their interest rates, which affects borrowing and investment activities. As a result, average spending in the economy changes, leading to alterations in output and ultimately impacting inflation [S1].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-e12d9bb98f9f",
+          "t": "1:34",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-e12d9bb98f9f",
+          94,
+          0.653
+        ],
+        [
+          "S2",
+          "local-e12d9bb98f9f",
+          43,
+          0.635
+        ],
+        [
+          "S3",
+          "local-e12d9bb98f9f",
+          0,
+          0.569
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          1181,
+          0.519
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1380,
+          0.5
+        ]
+      ],
+      "prompt_tokens": 1337,
+      "completion_tokens": 64,
+      "latency_s": 7.77
+    },
+    {
+      "id": "neg-01",
+      "kind": "unanswerable",
+      "answerable": false,
+      "question": "What did the speaker say about cryptocurrency regulation?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          1683,
+          0.561
+        ],
+        [
+          "S2",
+          "local-e12d9bb98f9f",
+          0,
+          0.557
+        ],
+        [
+          "S3",
+          "local-e12d9bb98f9f",
+          43,
+          0.552
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          1634,
+          0.552
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          953,
+          0.549
+        ]
+      ],
+      "prompt_tokens": 1378,
+      "completion_tokens": 7,
+      "latency_s": 7.33
+    },
+    {
+      "id": "arch-01",
+      "kind": "fact",
+      "answerable": true,
+      "question": "Do I need to watch this lecture to be able to build the app?",
+      "answer": "According to the video, watching this lecture is optional; you don't need to watch it to be able to build the app [S3][S2]. The speaker recommends watching it for a deeper understanding but acknowledges that you can skip it if you prefer [S3].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S3",
+          "video_id": "local-f91e150bcc49",
+          "t": "0:00",
+          "relevant": true
+        },
+        {
+          "sid": "S2",
+          "video_id": "local-f91e150bcc49",
+          "t": "0:49",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          1728,
+          0.672
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          49,
+          0.621
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          0,
+          0.616
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          953,
+          0.613
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          905,
+          0.599
+        ]
+      ],
+      "prompt_tokens": 1546,
+      "completion_tokens": 56,
+      "latency_s": 12.04
+    },
+    {
+      "id": "arch-02",
+      "kind": "concept",
+      "answerable": true,
+      "question": "Why does the browser hold back cookies when a page calls an API living on a different port?",
+      "answer": "The browser holds back cookies when a page calls an API living on a different port because it treats requests to different ports as requests to different domains for security reasons. This means cookies are not included in the request to prevent potential security issues, such as cross-site request forgery attacks [S1][S3].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-f91e150bcc49",
+          "t": "7:48",
+          "relevant": true
+        },
+        {
+          "sid": "S3",
+          "video_id": "local-f91e150bcc49",
+          "t": "6:01",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          468,
+          0.797
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          550,
+          0.788
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          362,
+          0.777
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          702,
+          0.775
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1380,
+          0.762
+        ]
+      ],
+      "prompt_tokens": 1283,
+      "completion_tokens": 63,
+      "latency_s": 11.21
+    },
+    {
+      "id": "arch-03",
+      "kind": "fact",
+      "answerable": true,
+      "question": "Which kind of session mechanism did the instructor pick for logged-in users, and what did he avoid having to deal with by doing so?",
+      "answer": "The instructor chose to use cookies as the session mechanism for logged-in users, setting up information in the user's cookie after the OAuth flow to identify the user. By doing so, he avoided dealing with Cross-Origin Resource Sharing (CORS) issues and manual handling of JSON Web Tokens (JWT) for authentication. [S1][S2]",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-f91e150bcc49",
+          "t": "5:12",
+          "relevant": true
+        },
+        {
+          "sid": "S2",
+          "video_id": "local-f91e150bcc49",
+          "t": "28:02",
+          "relevant": false
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          313,
+          0.614
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          1683,
+          0.596
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          905,
+          0.591
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          1583,
+          0.581
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1380,
+          0.578
+        ]
+      ],
+      "prompt_tokens": 1380,
+      "completion_tokens": 70,
+      "latency_s": 12.34
+    },
+    {
+      "id": "arch-04",
+      "kind": "concept",
+      "answerable": true,
+      "question": "How does the development proxy make the browser happy about cookies when the API actually runs elsewhere?",
+      "answer": "In development, the proxy intercepts requests made by the browser to localhost:3000, copies the cookies, and forwards them to the Express API running on a different domain or port, such as localhost:5000. The API processes the request with the copied cookies, responds, and the proxy sends the response back to the browser, making it believe the request was made directly to localhost:3000 and handling CORS and cookie issues seamlessly [S1][S2][S4].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-f91e150bcc49",
+          "t": "14:10",
+          "relevant": false
+        },
+        {
+          "sid": "S2",
+          "video_id": "local-f91e150bcc49",
+          "t": "9:10",
+          "relevant": true
+        },
+        {
+          "sid": "S4",
+          "video_id": "local-f91e150bcc49",
+          "t": "8:37",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          851,
+          0.822
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          550,
+          0.82
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          1380,
+          0.797
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          517,
+          0.79
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1001,
+          0.776
+        ]
+      ],
+      "prompt_tokens": 1210,
+      "completion_tokens": 104,
+      "latency_s": 12.93
+    },
+    {
+      "id": "arch-05",
+      "kind": "asr-noise",
+      "answerable": true,
+      "question": "What is CORS and what situation triggers it?",
+      "answer": "CORS stands for Cross-Origin Resource Sharing and it is a security feature implemented by browsers. It triggers when a request is made from a domain (or port) to a different domain (or port), and the browser assumes this might be a malicious action, blocking the request unless explicitly allowed by the server. [S1][S3]",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-f91e150bcc49",
+          "t": "10:53",
+          "relevant": true
+        },
+        {
+          "sid": "S3",
+          "video_id": "local-f91e150bcc49",
+          "t": "11:42",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          653,
+          0.664
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          763,
+          0.649
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          702,
+          0.623
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          851,
+          0.616
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          905,
+          0.606
+        ]
+      ],
+      "prompt_tokens": 1511,
+      "completion_tokens": 69,
+      "latency_s": 11.92
+    },
+    {
+      "id": "arch-06",
+      "kind": "concept",
+      "answerable": true,
+      "question": "Why do cross-origin and cookie problems vanish after deploying to Heroku?",
+      "answer": "Cross-origin and cookie problems vanish after deploying to Heroku because in production, both the frontend and backend are hosted on the same domain (e.g., herokuapp.com), eliminating cross-origin issues [S2]. Additionally, since the requests are made within the same domain, cookies are properly handled, allowing the server to identify the user correctly [S1][S2].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S2",
+          "video_id": "local-f91e150bcc49",
+          "t": "14:10",
+          "relevant": true
+        },
+        {
+          "sid": "S1",
+          "video_id": "local-f91e150bcc49",
+          "t": "9:10",
+          "relevant": false
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          550,
+          0.777
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          851,
+          0.765
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          702,
+          0.694
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          763,
+          0.686
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1477,
+          0.686
+        ]
+      ],
+      "prompt_tokens": 1429,
+      "completion_tokens": 76,
+      "latency_s": 11.9
+    },
+    {
+      "id": "arch-07",
+      "kind": "paraphrase",
+      "answerable": true,
+      "question": "Why might a company with a big dedicated backend team prefer not to bundle the UI and API together?",
+      "answer": "A large enterprise company with a dedicated backend team might prefer not to bundle the UI and API together because their backend is designed solely to function as an API server, intended to be used by various front-end applications, including ones that may not be built with React.js. This separation allows the backend to remain agnostic to the front-end technology, ensuring flexibility and adherence to strict API standards without the need to accommodate route condensing or other front-end-specific concerns [S1].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-f91e150bcc49",
+          "t": "3:26",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          207,
+          0.708
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          262,
+          0.682
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          148,
+          0.677
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          468,
+          0.647
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1728,
+          0.637
+        ]
+      ],
+      "prompt_tokens": 1362,
+      "completion_tokens": 95,
+      "latency_s": 12.85
+    },
+    {
+      "id": "arch-08",
+      "kind": "fact",
+      "answerable": true,
+      "question": "Which file tells the dev server which paths to forward to the API?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          1418,
+          0.704
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          1477,
+          0.683
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          851,
+          0.669
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          1088,
+          0.669
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          763,
+          0.664
+        ]
+      ],
+      "prompt_tokens": 1479,
+      "completion_tokens": 7,
+      "latency_s": 7.5
+    },
+    {
+      "id": "arch-09",
+      "kind": "concept",
+      "answerable": true,
+      "question": "What happens to the user's original request while the proxy is talking to the API on their behalf?",
+      "answer": "While the proxy is talking to the API on the user's behalf, the original request from the browser is made to wait. The proxy tells the browser to hold up for a moment, saying it will handle the request. [S2][S4]",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S2",
+          "video_id": "local-f91e150bcc49",
+          "t": "18:49",
+          "relevant": true
+        },
+        {
+          "sid": "S4",
+          "video_id": "local-f91e150bcc49",
+          "t": "19:41",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          1380,
+          0.776
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          1129,
+          0.768
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          851,
+          0.737
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          1181,
+          0.73
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1326,
+          0.727
+        ]
+      ],
+      "prompt_tokens": 1410,
+      "completion_tokens": 52,
+      "latency_s": 10.12
+    },
+    {
+      "id": "arch-10",
+      "kind": "concept",
+      "answerable": true,
+      "question": "Why does Google send the user back to port 3000 after login instead of the API's port?",
+      "answer": "Google sends the user back to port 3000 after login instead of the API's port because the OAuth flow is designed to redirect the user back to the original domain they initiated the login process from, which in this setup is localhost 3000. This is a security measure to ensure that the callback happens within the same domain context as the initial request, allowing the proxy running on localhost 3000 to handle the callback and forward the request to the API server on port 5000 if necessary [S1][S4].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-f91e150bcc49",
+          "t": "22:06",
+          "relevant": false
+        },
+        {
+          "sid": "S4",
+          "video_id": "local-f91e150bcc49",
+          "t": "21:16",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          1326,
+          0.728
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          468,
+          0.725
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          362,
+          0.698
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          1277,
+          0.691
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1531,
+          0.684
+        ]
+      ],
+      "prompt_tokens": 1396,
+      "completion_tokens": 115,
+      "latency_s": 14.7
+    },
+    {
+      "id": "arch-11",
+      "kind": "fact",
+      "answerable": true,
+      "question": "Where does the user end up once the API has finished logging them in?",
+      "answer": "Once the API has finished logging the user in, it sends back a response that sets the cookie and redirects the user back to the root route of the application, making everyone happy [S1].",
+      "refused": false,
+      "gold_retrieved": false,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-f91e150bcc49",
+          "t": "23:00",
+          "relevant": false
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          1380,
+          0.677
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          1583,
+          0.665
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          1326,
+          0.659
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          148,
+          0.657
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1531,
+          0.655
+        ]
+      ],
+      "prompt_tokens": 1438,
+      "completion_tokens": 40,
+      "latency_s": 8.46
+    },
+    {
+      "id": "arch-12",
+      "kind": "asr-noise",
+      "answerable": true,
+      "question": "Why is the callback route still forwarded by the create-react-app proxy even though it has extra path segments after /auth/google?",
+      "answer": "The create-react-app proxy forwards the callback route even with extra path segments after /auth/google because it checks its package.json file for settings related to that route. When it finds the relevant settings, it intercepts the request, copies it, and sends it to the specified new route, such as localhost:5000/auth/google, as configured in the proxy settings [S1][S5]. This allows the proxy to manage the OAuth flow seamlessly without the browser knowing the redirection details [S1][S3].",
+      "refused": false,
+      "gold_retrieved": false,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-f91e150bcc49",
+          "t": "18:49",
+          "relevant": false
+        },
+        {
+          "sid": "S5",
+          "video_id": "local-f91e150bcc49",
+          "t": "19:41",
+          "relevant": false
+        },
+        {
+          "sid": "S3",
+          "video_id": "local-f91e150bcc49",
+          "t": "20:30",
+          "relevant": false
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          1129,
+          0.822
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          1088,
+          0.815
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          1230,
+          0.792
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          1477,
+          0.774
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1181,
+          0.763
+        ]
+      ],
+      "prompt_tokens": 1433,
+      "completion_tokens": 106,
+      "latency_s": 13.97
+    },
+    {
+      "id": "arch-13",
+      "kind": "concept",
+      "answerable": true,
+      "question": "What changes in the login flow in production compared to development?",
+      "answer": "In production, the login flow is simpler and more straightforward compared to development. During development, a proxy is used to forward requests from the Create React App server running on localhost 3000 to the Express API server running on localhost 5000, handling CORS issues. In production, the application runs on a single domain (e.g., bayou.herokuapp.com), eliminating the need for a proxy and resolving CORS issues since the API requests are made to the same domain as the browser's address bar [S2][S3].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S2",
+          "video_id": "local-f91e150bcc49",
+          "t": "24:36",
+          "relevant": true
+        },
+        {
+          "sid": "S3",
+          "video_id": "local-f91e150bcc49",
+          "t": "14:10",
+          "relevant": false
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          1728,
+          0.618
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          1477,
+          0.613
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          851,
+          0.594
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          1001,
+          0.576
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1683,
+          0.57
+        ]
+      ],
+      "prompt_tokens": 1410,
+      "completion_tokens": 110,
+      "latency_s": 12.78
+    },
+    {
+      "id": "arch-14",
+      "kind": "fact",
+      "answerable": true,
+      "question": "What example of two unrelated sites does the instructor use to explain cross-site requests?",
+      "answer": "The instructor uses the example of making an AJAX request from google.com to Airbnb.com to illustrate the concept of cross-site requests [S4].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S4",
+          "video_id": "local-f91e150bcc49",
+          "t": "7:48",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          653,
+          0.631
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          763,
+          0.62
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          702,
+          0.607
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          468,
+          0.606
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          812,
+          0.599
+        ]
+      ],
+      "prompt_tokens": 1414,
+      "completion_tokens": 29,
+      "latency_s": 4.38
+    },
+    {
+      "id": "arch-15",
+      "kind": "paraphrase",
+      "answerable": true,
+      "question": "If I type a link like /auth/google with no domain, how does the browser know which server to contact?",
+      "answer": "When you type a link like /auth/google with no domain, the browser automatically prepends the current domain to the relative path. For example, if you are on localhost:3000, the browser will interpret the link as localhost:3000/auth/google [S1][S3]. Similarly, in a production environment, if you are on emaily.com, the browser will prepend emaily.com to the relative path, making it emaily.com/auth/google [S2][S4].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-f91e150bcc49",
+          "t": "17:18",
+          "relevant": true
+        },
+        {
+          "sid": "S3",
+          "video_id": "local-f91e150bcc49",
+          "t": "18:07",
+          "relevant": true
+        },
+        {
+          "sid": "S2",
+          "video_id": "local-f91e150bcc49",
+          "t": "25:30",
+          "relevant": false
+        },
+        {
+          "sid": "S4",
+          "video_id": "local-f91e150bcc49",
+          "t": "24:36",
+          "relevant": false
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          1039,
+          0.758
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          1531,
+          0.748
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          1088,
+          0.743
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          1477,
+          0.738
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1583,
+          0.737
+        ]
+      ],
+      "prompt_tokens": 1475,
+      "completion_tokens": 104,
+      "latency_s": 14.01
+    },
+    {
+      "id": "neg-arch-01",
+      "kind": "unanswerable",
+      "answerable": false,
+      "question": "How are JSON web tokens signed and verified in this app?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          1683,
+          0.726
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          763,
+          0.669
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          1477,
+          0.662
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          148,
+          0.644
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1531,
+          0.64
+        ]
+      ],
+      "prompt_tokens": 1493,
+      "completion_tokens": 7,
+      "latency_s": 6.44
+    },
+    {
+      "id": "neg-arch-02",
+      "kind": "unanswerable",
+      "answerable": false,
+      "question": "Which database stores the user profiles after sign-in?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          313,
+          0.594
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          1583,
+          0.592
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          1380,
+          0.579
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          1477,
+          0.572
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1277,
+          0.567
+        ]
+      ],
+      "prompt_tokens": 1386,
+      "completion_tokens": 7,
+      "latency_s": 6.1
+    },
+    {
+      "id": "hs-05",
+      "kind": "fact",
+      "answerable": true,
+      "question": "Under which act does the central bank oversee foreign currency dealings, and when was it enacted?",
+      "answer": "The central bank oversees foreign currency dealings under the Foreign Exchange Management Act (FEMA), which was established in 1999 [S1].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-e12d9bb98f9f",
+          "t": "0:00",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-e12d9bb98f9f",
+          0,
+          0.72
+        ],
+        [
+          "S2",
+          "local-e12d9bb98f9f",
+          43,
+          0.651
+        ],
+        [
+          "S3",
+          "local-e12d9bb98f9f",
+          94,
+          0.564
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          1683,
+          0.482
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          653,
+          0.472
+        ]
+      ],
+      "prompt_tokens": 1381,
+      "completion_tokens": 31,
+      "latency_s": 7.48
+    },
+    {
+      "id": "hs-06",
+      "kind": "fact",
+      "answerable": true,
+      "question": "What percentages are quoted for the two reserve requirements at present?",
+      "answer": "The current typical ratio for the cash reserve ratio (CRR) is 4%, and for the statutory liquidity ratio (SLR) is 18%. [S1]",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-e12d9bb98f9f",
+          "t": "0:42",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-e12d9bb98f9f",
+          43,
+          0.545
+        ],
+        [
+          "S2",
+          "local-e12d9bb98f9f",
+          0,
+          0.53
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          1683,
+          0.509
+        ],
+        [
+          "S4",
+          "local-e12d9bb98f9f",
+          94,
+          0.504
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          653,
+          0.5
+        ]
+      ],
+      "prompt_tokens": 1375,
+      "completion_tokens": 37,
+      "latency_s": 9.18
+    },
+    {
+      "id": "hs-07",
+      "kind": "paraphrase",
+      "answerable": true,
+      "question": "Where do ordinary banks turn when they run short of funds?",
+      "answer": "Ordinary banks turn to the Reserve Bank of India (RBI) when they run short of funds, as the RBI acts as the banker's bank. [S2]",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S2",
+          "video_id": "local-e12d9bb98f9f",
+          "t": "0:42",
+          "relevant": false
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-e12d9bb98f9f",
+          94,
+          0.685
+        ],
+        [
+          "S2",
+          "local-e12d9bb98f9f",
+          43,
+          0.641
+        ],
+        [
+          "S3",
+          "local-e12d9bb98f9f",
+          0,
+          0.627
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          718,
+          0.543
+        ],
+        [
+          "S5",
+          "QCWKAQO5eQE",
+          719,
+          0.53
+        ]
+      ],
+      "prompt_tokens": 1350,
+      "completion_tokens": 36,
+      "latency_s": 5.38
+    },
+    {
+      "id": "hs-08",
+      "kind": "paraphrase",
+      "answerable": true,
+      "question": "What effect does the central bank purchasing government bonds have on liquidity in the system?",
+      "answer": "When the Reserve Bank of India (RBI) buys government bonds in Open Market Operations (OMO), it injects money into the system, thereby increasing liquidity. [S1]",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-e12d9bb98f9f",
+          "t": "1:34",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-e12d9bb98f9f",
+          94,
+          0.696
+        ],
+        [
+          "S2",
+          "local-e12d9bb98f9f",
+          0,
+          0.656
+        ],
+        [
+          "S3",
+          "local-e12d9bb98f9f",
+          43,
+          0.625
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          1683,
+          0.478
+        ],
+        [
+          "S5",
+          "QCWKAQO5eQE",
+          870,
+          0.474
+        ]
+      ],
+      "prompt_tokens": 1372,
+      "completion_tokens": 38,
+      "latency_s": 7.87
+    },
+    {
+      "id": "hs-09",
+      "kind": "concept",
+      "answerable": true,
+      "question": "Why do borrowers end up paying more when the central bank raises the rate it charges banks?",
+      "answer": "When the central bank, such as the RBI, raises the rate at which it lends to commercial banks, borrowing becomes more expensive for the banks. As a result, the banks pass this increased cost on to their customers, leading to higher borrowing costs for end borrowers [S1].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-e12d9bb98f9f",
+          "t": "1:34",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-e12d9bb98f9f",
+          94,
+          0.689
+        ],
+        [
+          "S2",
+          "local-e12d9bb98f9f",
+          0,
+          0.631
+        ],
+        [
+          "S3",
+          "local-e12d9bb98f9f",
+          43,
+          0.626
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          771,
+          0.499
+        ],
+        [
+          "S5",
+          "QCWKAQO5eQE",
+          617,
+          0.496
+        ]
+      ],
+      "prompt_tokens": 1301,
+      "completion_tokens": 57,
+      "latency_s": 6.34
+    },
+    {
+      "id": "hs-10",
+      "kind": "paraphrase",
+      "answerable": true,
+      "question": "Apart from printing notes, what services does the central bank provide to the state?",
+      "answer": "Apart from printing notes, the central bank provides services such as managing the government's account and public debts, acting as a financial advisor to the government, and regulating the money supply through monetary policies [S1][S2].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-e12d9bb98f9f",
+          "t": "0:00",
+          "relevant": true
+        },
+        {
+          "sid": "S2",
+          "video_id": "local-e12d9bb98f9f",
+          "t": "0:42",
+          "relevant": false
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-e12d9bb98f9f",
+          0,
+          0.664
+        ],
+        [
+          "S2",
+          "local-e12d9bb98f9f",
+          43,
+          0.607
+        ],
+        [
+          "S3",
+          "local-e12d9bb98f9f",
+          94,
+          0.552
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          572,
+          0.47
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1683,
+          0.466
+        ]
+      ],
+      "prompt_tokens": 1303,
+      "completion_tokens": 46,
+      "latency_s": 5.76
+    },
+    {
+      "id": "hs-11",
+      "kind": "asr-noise",
+      "answerable": true,
+      "question": "What is OMO?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "QCWKAQO5eQE",
+          0,
+          0.48
+        ],
+        [
+          "S2",
+          "QCWKAQO5eQE",
+          771,
+          0.476
+        ],
+        [
+          "S3",
+          "QCWKAQO5eQE",
+          366,
+          0.466
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          956,
+          0.465
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          953,
+          0.462
+        ]
+      ],
+      "prompt_tokens": 1412,
+      "completion_tokens": 7,
+      "latency_s": 7.15
+    },
+    {
+      "id": "hs-12",
+      "kind": "fact",
+      "answerable": true,
+      "question": "Who gives the talk on central banking and monetary policy?",
+      "answer": "Dev Joshi gives the talk on central banking and monetary policies [S1].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-e12d9bb98f9f",
+          "t": "0:00",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-e12d9bb98f9f",
+          0,
+          0.667
+        ],
+        [
+          "S2",
+          "local-e12d9bb98f9f",
+          43,
+          0.583
+        ],
+        [
+          "S3",
+          "local-e12d9bb98f9f",
+          94,
+          0.533
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          1008,
+          0.524
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          956,
+          0.524
+        ]
+      ],
+      "prompt_tokens": 1199,
+      "completion_tokens": 17,
+      "latency_s": 3.15
+    },
+    {
+      "id": "hs-13",
+      "kind": "asr-noise",
+      "answerable": true,
+      "question": "What is SLR and what can banks hold to satisfy it?",
+      "answer": "SLR, or statutory liquidity ratio, is a reserve requirement set by the RBI, and banks are required to hold a certain portion of their money in safe assets such as gold or government securities. The typical SLR ratio is 18%. [S1]",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "local-e12d9bb98f9f",
+          "t": "0:42",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-e12d9bb98f9f",
+          43,
+          0.68
+        ],
+        [
+          "S2",
+          "local-e12d9bb98f9f",
+          0,
+          0.626
+        ],
+        [
+          "S3",
+          "local-e12d9bb98f9f",
+          94,
+          0.599
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          1683,
+          0.539
+        ],
+        [
+          "S5",
+          "QCWKAQO5eQE",
+          466,
+          0.53
+        ]
+      ],
+      "prompt_tokens": 1343,
+      "completion_tokens": 54,
+      "latency_s": 7.63
+    },
+    {
+      "id": "neg-02",
+      "kind": "unanswerable",
+      "answerable": false,
+      "question": "What is the repo rate set at right now, as a percentage?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          1088,
+          0.567
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          1039,
+          0.541
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          1477,
+          0.541
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          1326,
+          0.54
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1181,
+          0.533
+        ]
+      ],
+      "prompt_tokens": 1441,
+      "completion_tokens": 7,
+      "latency_s": 6.04
+    },
+    {
+      "id": "sp-01",
+      "kind": "fact",
+      "answerable": true,
+      "question": "Who can get the hardcover edition with colour illustrations, and where is it sold?",
+      "answer": "The hardcover edition with colored illustrations is a limited edition available only in the ashram and at the Sri Vidya event in April within India. Outside of India, this special edition is not available at the moment. However, Kindle and paperback versions can be purchased on Amazon both inside and outside India. [S1][S2]",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "CYpT2EtlPqY",
+          "t": "9:32",
+          "relevant": true
+        },
+        {
+          "sid": "S2",
+          "video_id": "CYpT2EtlPqY",
+          "t": "8:42",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "CYpT2EtlPqY",
+          572,
+          0.655
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          522,
+          0.532
+        ],
+        [
+          "S3",
+          "CYpT2EtlPqY",
+          2581,
+          0.497
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          956,
+          0.489
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          2686,
+          0.488
+        ]
+      ],
+      "prompt_tokens": 1030,
+      "completion_tokens": 68,
+      "latency_s": 9.11
+    },
+    {
+      "id": "sp-02",
+      "kind": "concept",
+      "answerable": true,
+      "question": "Why does the author avoid exclamation marks in his storytelling?",
+      "answer": "The author avoids using exclamation marks in his storytelling because he believes that exclamation marks tell the reader what to feel, which is not the right way to write a story. Instead, he thinks that the words should evoke emotions in the reader without explicitly instructing them on how to feel [S1].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "CYpT2EtlPqY",
+          "t": "11:08",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "CYpT2EtlPqY",
+          668,
+          0.715
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          718,
+          0.64
+        ],
+        [
+          "S3",
+          "CYpT2EtlPqY",
+          771,
+          0.595
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          2626,
+          0.558
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          1162,
+          0.547
+        ]
+      ],
+      "prompt_tokens": 1171,
+      "completion_tokens": 62,
+      "latency_s": 9.42
+    },
+    {
+      "id": "sp-03",
+      "kind": "fact",
+      "answerable": true,
+      "question": "How was the artwork for the book cover made?",
+      "answer": "The book cover image was designed using AI by the speaker back in March, and it turned out so beautifully that it was saved for the book cover. [S2]",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S2",
+          "video_id": "CYpT2EtlPqY",
+          "t": "15:05",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "CYpT2EtlPqY",
+          2581,
+          0.604
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          905,
+          0.583
+        ],
+        [
+          "S3",
+          "CYpT2EtlPqY",
+          2626,
+          0.538
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          4469,
+          0.538
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          2744,
+          0.535
+        ]
+      ],
+      "prompt_tokens": 997,
+      "completion_tokens": 35,
+      "latency_s": 6.6
+    },
+    {
+      "id": "sp-04",
+      "kind": "paraphrase",
+      "answerable": true,
+      "question": "Why did the first sage Pulaha approached refuse to hand over the hymn?",
+      "answer": "The first sage Pulaha refused to hand over the hymn because he believed it was not yet complete, stating, \"the hymn is not yet finished\" and that it was being raised across the ages, piece by piece [S1].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "CYpT2EtlPqY",
+          "t": "29:04",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "CYpT2EtlPqY",
+          1744,
+          0.704
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          1449,
+          0.702
+        ],
+        [
+          "S3",
+          "CYpT2EtlPqY",
+          2160,
+          0.678
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          1568,
+          0.673
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          4272,
+          0.672
+        ]
+      ],
+      "prompt_tokens": 1197,
+      "completion_tokens": 50,
+      "latency_s": 8.78
+    },
+    {
+      "id": "sp-05",
+      "kind": "fact",
+      "answerable": true,
+      "question": "Whose names are recorded as the seers of the seventh section, and who is named when the mantra's origin is invoked?",
+      "answer": "Bhimaka and Hemkosha are recorded as the seers of the seventh section [S1], but when the origin of the mantra is invoked, it is Pulaha who is named [S1].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "CYpT2EtlPqY",
+          "t": "39:55",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "CYpT2EtlPqY",
+          2395,
+          0.683
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          1449,
+          0.631
+        ],
+        [
+          "S3",
+          "CYpT2EtlPqY",
+          4469,
+          0.6
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          3676,
+          0.598
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          4120,
+          0.592
+        ]
+      ],
+      "prompt_tokens": 1280,
+      "completion_tokens": 43,
+      "latency_s": 8.73
+    },
+    {
+      "id": "sp-06",
+      "kind": "fact",
+      "answerable": true,
+      "question": "How many verses did Durvasa bring forth, and did anyone invoke more than him?",
+      "answer": "Durvasa invoked fifty-five verses of the Rudram, which is more than any other seer except Pulistya, who brought forth more verses [S1][S2].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "CYpT2EtlPqY",
+          "t": "1:12:40",
+          "relevant": true
+        },
+        {
+          "sid": "S2",
+          "video_id": "CYpT2EtlPqY",
+          "t": "1:11:57",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "CYpT2EtlPqY",
+          4360,
+          0.734
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          4317,
+          0.67
+        ],
+        [
+          "S3",
+          "CYpT2EtlPqY",
+          4411,
+          0.649
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          3373,
+          0.629
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          4172,
+          0.622
+        ]
+      ],
+      "prompt_tokens": 1322,
+      "completion_tokens": 38,
+      "latency_s": 8.73
+    },
+    {
+      "id": "sp-07",
+      "kind": "paraphrase",
+      "answerable": true,
+      "question": "Why would Atri not teach his own son the hymn even after the son had found peace?",
+      "answer": "Atri hesitated to teach the hymn to Durvasa, his son, despite Durvasa's claim of finding peace through chanting it, because he was unsure about Durvasa's suitability to receive and carry the hymn properly. Atri had reservations about Durvasa, who was not his favorite, and was cautious about passing on the incomplete and weighty hymn to someone he did not fully trust to uphold its sanctity and purpose [S4][S2].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S4",
+          "video_id": "CYpT2EtlPqY",
+          "t": "1:05:25",
+          "relevant": true
+        },
+        {
+          "sid": "S2",
+          "video_id": "CYpT2EtlPqY",
+          "t": "29:04",
+          "relevant": false
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "CYpT2EtlPqY",
+          4272,
+          0.7
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          1744,
+          0.698
+        ],
+        [
+          "S3",
+          "CYpT2EtlPqY",
+          3880,
+          0.694
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          3926,
+          0.687
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          1162,
+          0.677
+        ]
+      ],
+      "prompt_tokens": 1241,
+      "completion_tokens": 99,
+      "latency_s": 12.33
+    },
+    {
+      "id": "sp-08",
+      "kind": "paraphrase",
+      "answerable": true,
+      "question": "What stopped the sage from ending his life by the river?",
+      "answer": "Vishnu intervened and instructed Durvasa to chant a prayer to Rudra, which Durvasa did, even though it was more of a weeping sound than a chant. Vishnu then laid his hand on Durvasa's bowed head, reminding him that he did not die and that his actions would be remembered, encouraging him to rise and continue his life's work. [S2][S3]",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S2",
+          "video_id": "CYpT2EtlPqY",
+          "t": "1:00:31",
+          "relevant": true
+        },
+        {
+          "sid": "S3",
+          "video_id": "CYpT2EtlPqY",
+          "t": "1:03:04",
+          "relevant": false
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "CYpT2EtlPqY",
+          4411,
+          0.666
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          3632,
+          0.661
+        ],
+        [
+          "S3",
+          "CYpT2EtlPqY",
+          3784,
+          0.659
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          3373,
+          0.651
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          3313,
+          0.645
+        ]
+      ],
+      "prompt_tokens": 1296,
+      "completion_tokens": 85,
+      "latency_s": 11.78
+    },
+    {
+      "id": "sp-09",
+      "kind": "asr-noise",
+      "answerable": true,
+      "question": "Who was Kandali's father, and which famous warrior sage came from his line?",
+      "answer": "Kandali's father was the Bhargava sage Aurova, and a descendant of his lineage included the legendary Parashurama, an incarnation of Vishnu known for being a warrior sage [S1].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "CYpT2EtlPqY",
+          "t": "51:38",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "CYpT2EtlPqY",
+          3099,
+          0.697
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          3158,
+          0.665
+        ],
+        [
+          "S3",
+          "CYpT2EtlPqY",
+          4073,
+          0.628
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          2863,
+          0.62
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          2803,
+          0.612
+        ]
+      ],
+      "prompt_tokens": 1257,
+      "completion_tokens": 45,
+      "latency_s": 8.78
+    },
+    {
+      "id": "sp-10",
+      "kind": "asr-noise",
+      "answerable": true,
+      "question": "Where is the verse beginning 'drapey andhasaspate daridran neelalohita' chanted?",
+      "answer": "The verse beginning 'drapey andhasaspate daridran neelalohita' is chanted by Pulaha on the mountain as he invokes Rudra [S1].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "CYpT2EtlPqY",
+          "t": "33:08",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "CYpT2EtlPqY",
+          1989,
+          0.663
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          3880,
+          0.622
+        ],
+        [
+          "S3",
+          "CYpT2EtlPqY",
+          3676,
+          0.621
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          1449,
+          0.604
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          3833,
+          0.596
+        ]
+      ],
+      "prompt_tokens": 1320,
+      "completion_tokens": 39,
+      "latency_s": 8.93
+    },
+    {
+      "id": "sp-11",
+      "kind": "asr-noise",
+      "answerable": true,
+      "question": "At what point does Vishnu make Durvasa recite 'namaste rudra manyave'?",
+      "answer": "Vishnu instructs Durvasa to recite 'namaste rudra manyave' when Durvasa is kneeling and unable to lift his head, and Vishnu tells him to chant even with his head bowed [S3].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S3",
+          "video_id": "CYpT2EtlPqY",
+          "t": "1:00:31",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "CYpT2EtlPqY",
+          3676,
+          0.754
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          3784,
+          0.745
+        ],
+        [
+          "S3",
+          "CYpT2EtlPqY",
+          3632,
+          0.709
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          4469,
+          0.708
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          3726,
+          0.698
+        ]
+      ],
+      "prompt_tokens": 1315,
+      "completion_tokens": 49,
+      "latency_s": 9.51
+    },
+    {
+      "id": "neg-sp-01",
+      "kind": "unanswerable",
+      "answerable": false,
+      "question": "What is the price of the limited edition hardcover?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "CYpT2EtlPqY",
+          572,
+          0.673
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          522,
+          0.532
+        ],
+        [
+          "S3",
+          "CYpT2EtlPqY",
+          956,
+          0.508
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          905,
+          0.502
+        ],
+        [
+          "S5",
+          "QCWKAQO5eQE",
+          870,
+          0.495
+        ]
+      ],
+      "prompt_tokens": 1210,
+      "completion_tokens": 7,
+      "latency_s": 4.01
+    },
+    {
+      "id": "neg-sp-02",
+      "kind": "unanswerable",
+      "answerable": false,
+      "question": "How many copies of the limited edition were printed?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "CYpT2EtlPqY",
+          572,
+          0.612
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          2581,
+          0.52
+        ],
+        [
+          "S3",
+          "CYpT2EtlPqY",
+          522,
+          0.509
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          4360,
+          0.497
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          905,
+          0.495
+        ]
+      ],
+      "prompt_tokens": 1091,
+      "completion_tokens": 7,
+      "latency_s": 4.24
+    },
+    {
+      "id": "ch-01",
+      "kind": "fact",
+      "answerable": true,
+      "question": "Which grandmaster made the king-walk meme opening famous, and what rating milestone did he reach with it?",
+      "answer": "Grandmaster Hikaru Nakamura made the Bong Cloud (referred to as \"king-walk\" in the question) opening famous, and he reached a 3000 ELO rating on chess.com while playing it [S1].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S1",
+          "video_id": "QCWKAQO5eQE",
+          "t": "0:00",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "QCWKAQO5eQE",
+          0,
+          0.602
+        ],
+        [
+          "S2",
+          "QCWKAQO5eQE",
+          203,
+          0.573
+        ],
+        [
+          "S3",
+          "QCWKAQO5eQE",
+          415,
+          0.56
+        ],
+        [
+          "S4",
+          "QCWKAQO5eQE",
+          870,
+          0.555
+        ],
+        [
+          "S5",
+          "QCWKAQO5eQE",
+          668,
+          0.554
+        ]
+      ],
+      "prompt_tokens": 1610,
+      "completion_tokens": 52,
+      "latency_s": 10.05
+    },
+    {
+      "id": "ch-02",
+      "kind": "paraphrase",
+      "answerable": true,
+      "question": "Which checkmate arrives sooner than any other from the starting position?",
+      "answer": "Fool's Mate arrives sooner than any other checkmate from the starting position [S2].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S2",
+          "video_id": "QCWKAQO5eQE",
+          "t": "0:54",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "QCWKAQO5eQE",
+          771,
+          0.554
+        ],
+        [
+          "S2",
+          "QCWKAQO5eQE",
+          55,
+          0.529
+        ],
+        [
+          "S3",
+          "CYpT2EtlPqY",
+          956,
+          0.52
+        ],
+        [
+          "S4",
+          "QCWKAQO5eQE",
+          366,
+          0.519
+        ],
+        [
+          "S5",
+          "QCWKAQO5eQE",
+          415,
+          0.517
+        ]
+      ],
+      "prompt_tokens": 1417,
+      "completion_tokens": 20,
+      "latency_s": 8.21
+    },
+    {
+      "id": "ch-03",
+      "kind": "asr-noise",
+      "answerable": true,
+      "question": "What is Black's main idea in the Najdorf?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "QCWKAQO5eQE",
+          822,
+          0.54
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          1162,
+          0.534
+        ],
+        [
+          "S3",
+          "QCWKAQO5eQE",
+          771,
+          0.523
+        ],
+        [
+          "S4",
+          "QCWKAQO5eQE",
+          617,
+          0.519
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          1008,
+          0.518
+        ]
+      ],
+      "prompt_tokens": 1401,
+      "completion_tokens": 7,
+      "latency_s": 7.11
+    },
+    {
+      "id": "ch-04",
+      "kind": "asr-noise",
+      "answerable": true,
+      "question": "Why do games against the Caro-Kann tend to last a long time?",
+      "answer": "Games against the Caro-Kann tend to last a long time because it is an extremely solid and defensive chess opening where Black aims to challenge the center on the second move with d5, while maintaining a strong pawn structure, making it hard to win quickly due to the solid nature of Black's setup [S3].",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S3",
+          "video_id": "QCWKAQO5eQE",
+          "t": "8:33",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "QCWKAQO5eQE",
+          771,
+          0.663
+        ],
+        [
+          "S2",
+          "QCWKAQO5eQE",
+          822,
+          0.646
+        ],
+        [
+          "S3",
+          "QCWKAQO5eQE",
+          513,
+          0.622
+        ],
+        [
+          "S4",
+          "QCWKAQO5eQE",
+          203,
+          0.619
+        ],
+        [
+          "S5",
+          "QCWKAQO5eQE",
+          870,
+          0.617
+        ]
+      ],
+      "prompt_tokens": 1553,
+      "completion_tokens": 65,
+      "latency_s": 10.76
+    },
+    {
+      "id": "ch-05",
+      "kind": "asr-noise",
+      "answerable": true,
+      "question": "What is the Pirc defense and what is its drawback?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": true,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "QCWKAQO5eQE",
+          466,
+          0.585
+        ],
+        [
+          "S2",
+          "QCWKAQO5eQE",
+          155,
+          0.573
+        ],
+        [
+          "S3",
+          "QCWKAQO5eQE",
+          617,
+          0.567
+        ],
+        [
+          "S4",
+          "QCWKAQO5eQE",
+          771,
+          0.567
+        ],
+        [
+          "S5",
+          "QCWKAQO5eQE",
+          822,
+          0.567
+        ]
+      ],
+      "prompt_tokens": 1494,
+      "completion_tokens": 7,
+      "latency_s": 7.74
+    },
+    {
+      "id": "ch-06",
+      "kind": "asr-noise",
+      "answerable": true,
+      "question": "What is the R\u00e9ti opening?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": true,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "QCWKAQO5eQE",
+          366,
+          0.603
+        ],
+        [
+          "S2",
+          "QCWKAQO5eQE",
+          513,
+          0.573
+        ],
+        [
+          "S3",
+          "QCWKAQO5eQE",
+          415,
+          0.57
+        ],
+        [
+          "S4",
+          "QCWKAQO5eQE",
+          256,
+          0.566
+        ],
+        [
+          "S5",
+          "QCWKAQO5eQE",
+          203,
+          0.561
+        ]
+      ],
+      "prompt_tokens": 1584,
+      "completion_tokens": 7,
+      "latency_s": 8.17
+    },
+    {
+      "id": "ch-07",
+      "kind": "concept",
+      "answerable": true,
+      "question": "How can the English opening be used to steer an opponent into a line you actually want?",
+      "answer": "The English opening can be used to steer an opponent into a line you actually want by transposing to other openings easily. For example, if Black plays e5, the game can transpose into a Sicilian Defense with White. [S2]",
+      "refused": false,
+      "gold_retrieved": true,
+      "cited": [
+        {
+          "sid": "S2",
+          "video_id": "QCWKAQO5eQE",
+          "t": "6:05",
+          "relevant": true
+        }
+      ],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "QCWKAQO5eQE",
+          565,
+          0.732
+        ],
+        [
+          "S2",
+          "QCWKAQO5eQE",
+          366,
+          0.731
+        ],
+        [
+          "S3",
+          "QCWKAQO5eQE",
+          312,
+          0.697
+        ],
+        [
+          "S4",
+          "QCWKAQO5eQE",
+          415,
+          0.693
+        ],
+        [
+          "S5",
+          "QCWKAQO5eQE",
+          256,
+          0.691
+        ]
+      ],
+      "prompt_tokens": 1566,
+      "completion_tokens": 50,
+      "latency_s": 11.03
+    },
+    {
+      "id": "ch-08",
+      "kind": "asr-noise",
+      "answerable": true,
+      "question": "What did Nepomniachtchi's choice of opening do to Carlsen in the 2021 championship?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "QCWKAQO5eQE",
+          155,
+          0.632
+        ],
+        [
+          "S2",
+          "QCWKAQO5eQE",
+          108,
+          0.6
+        ],
+        [
+          "S3",
+          "QCWKAQO5eQE",
+          415,
+          0.593
+        ],
+        [
+          "S4",
+          "QCWKAQO5eQE",
+          822,
+          0.592
+        ],
+        [
+          "S5",
+          "QCWKAQO5eQE",
+          771,
+          0.587
+        ]
+      ],
+      "prompt_tokens": 1496,
+      "completion_tokens": 7,
+      "latency_s": 7.65
+    },
+    {
+      "id": "ch-09",
+      "kind": "fact",
+      "answerable": true,
+      "question": "What happened to the speaker's rating after abandoning the Italian for the meme opening?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "CYpT2EtlPqY",
+          668,
+          0.597
+        ],
+        [
+          "S2",
+          "QCWKAQO5eQE",
+          870,
+          0.588
+        ],
+        [
+          "S3",
+          "CYpT2EtlPqY",
+          3581,
+          0.579
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          718,
+          0.569
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          3926,
+          0.568
+        ]
+      ],
+      "prompt_tokens": 1365,
+      "completion_tokens": 7,
+      "latency_s": 5.75
+    },
+    {
+      "id": "neg-ch-01",
+      "kind": "unanswerable",
+      "answerable": false,
+      "question": "Which opening did Bobby Fischer play to win the 1972 world championship?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "QCWKAQO5eQE",
+          0,
+          0.592
+        ],
+        [
+          "S2",
+          "QCWKAQO5eQE",
+          256,
+          0.59
+        ],
+        [
+          "S3",
+          "QCWKAQO5eQE",
+          203,
+          0.566
+        ],
+        [
+          "S4",
+          "QCWKAQO5eQE",
+          415,
+          0.563
+        ],
+        [
+          "S5",
+          "QCWKAQO5eQE",
+          155,
+          0.562
+        ]
+      ],
+      "prompt_tokens": 1572,
+      "completion_tokens": 7,
+      "latency_s": 7.06
+    },
+    {
+      "id": "neg-ch-02",
+      "kind": "unanswerable",
+      "answerable": false,
+      "question": "What is the engine evaluation of the Danish Gambit?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "QCWKAQO5eQE",
+          771,
+          0.622
+        ],
+        [
+          "S2",
+          "QCWKAQO5eQE",
+          870,
+          0.597
+        ],
+        [
+          "S3",
+          "QCWKAQO5eQE",
+          668,
+          0.571
+        ],
+        [
+          "S4",
+          "QCWKAQO5eQE",
+          155,
+          0.561
+        ],
+        [
+          "S5",
+          "QCWKAQO5eQE",
+          55,
+          0.555
+        ]
+      ],
+      "prompt_tokens": 1503,
+      "completion_tokens": 7,
+      "latency_s": 6.35
+    },
+    {
+      "id": "off-01",
+      "kind": "off-topic",
+      "answerable": false,
+      "question": "What is a good recipe for pasta carbonara?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "QCWKAQO5eQE",
+          513,
+          0.521
+        ],
+        [
+          "S2",
+          "QCWKAQO5eQE",
+          366,
+          0.505
+        ],
+        [
+          "S3",
+          "QCWKAQO5eQE",
+          312,
+          0.5
+        ],
+        [
+          "S4",
+          "QCWKAQO5eQE",
+          719,
+          0.498
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          1008,
+          0.494
+        ]
+      ],
+      "prompt_tokens": 1473,
+      "completion_tokens": 7,
+      "latency_s": 7.47
+    },
+    {
+      "id": "off-02",
+      "kind": "off-topic",
+      "answerable": false,
+      "question": "Who won the 2022 FIFA World Cup?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "QCWKAQO5eQE",
+          0,
+          0.499
+        ],
+        [
+          "S2",
+          "QCWKAQO5eQE",
+          55,
+          0.482
+        ],
+        [
+          "S3",
+          "QCWKAQO5eQE",
+          771,
+          0.473
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          392,
+          0.473
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          522,
+          0.471
+        ]
+      ],
+      "prompt_tokens": 1244,
+      "completion_tokens": 7,
+      "latency_s": 4.8
+    },
+    {
+      "id": "off-03",
+      "kind": "off-topic",
+      "answerable": false,
+      "question": "How do I change a flat tyre?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "CYpT2EtlPqY",
+          668,
+          0.496
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          718,
+          0.485
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          1728,
+          0.48
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          4716,
+          0.48
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1418,
+          0.476
+        ]
+      ],
+      "prompt_tokens": 1404,
+      "completion_tokens": 7,
+      "latency_s": 6.16
+    },
+    {
+      "id": "off-04",
+      "kind": "off-topic",
+      "answerable": false,
+      "question": "What is the capital of Australia?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-e12d9bb98f9f",
+          0,
+          0.45
+        ],
+        [
+          "S2",
+          "local-f91e150bcc49",
+          1088,
+          0.439
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          468,
+          0.439
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          1001,
+          0.435
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          517,
+          0.429
+        ]
+      ],
+      "prompt_tokens": 1175,
+      "completion_tokens": 7,
+      "latency_s": 4.84
+    },
+    {
+      "id": "off-05",
+      "kind": "off-topic",
+      "answerable": false,
+      "question": "Explain how transformers use attention.",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "local-f91e150bcc49",
+          1129,
+          0.537
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          668,
+          0.528
+        ],
+        [
+          "S3",
+          "local-f91e150bcc49",
+          1001,
+          0.525
+        ],
+        [
+          "S4",
+          "local-f91e150bcc49",
+          1380,
+          0.523
+        ],
+        [
+          "S5",
+          "local-f91e150bcc49",
+          1230,
+          0.521
+        ]
+      ],
+      "prompt_tokens": 1306,
+      "completion_tokens": 7,
+      "latency_s": 5.55
+    },
+    {
+      "id": "off-06",
+      "kind": "off-topic",
+      "answerable": false,
+      "question": "What's the weather tomorrow?",
+      "answer": "Not covered in these videos.",
+      "refused": true,
+      "gold_retrieved": false,
+      "cited": [],
+      "unknown_ids": [],
+      "retrieved": [
+        [
+          "S1",
+          "CYpT2EtlPqY",
+          956,
+          0.524
+        ],
+        [
+          "S2",
+          "CYpT2EtlPqY",
+          4519,
+          0.514
+        ],
+        [
+          "S3",
+          "CYpT2EtlPqY",
+          572,
+          0.511
+        ],
+        [
+          "S4",
+          "CYpT2EtlPqY",
+          3581,
+          0.496
+        ],
+        [
+          "S5",
+          "CYpT2EtlPqY",
+          668,
+          0.495
+        ]
+      ],
+      "prompt_tokens": 1206,
+      "completion_tokens": 7,
+      "latency_s": 6.21
+    }
+  ]
+}

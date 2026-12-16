@@ -42,18 +42,18 @@ uv run python eval/run_retrieval.py --tag <name>     # prints Hit@k / MRR by que
 
 Every run is saved to `eval/results/` with its config and git revision.
 
-**Dense-retrieval baseline** (48 answerable questions, `baseline-v2`):
+**Dense-retrieval baseline** (48 answerable questions, `baseline-v3`):
 
 | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR |
 |---|---|---|---|---|
-| 0.500 | 0.729 | 0.792 | 0.875 | 0.631 |
+| 0.521 | 0.771 | 0.833 | 0.896 | 0.659 |
 
 **Answer eval** (`uv run python eval/run_answers.py`), all 62 questions incl. 14 unanswerable,
 `qwen2.5:14b`, top-5 sources. Citations are checked against the gold time spans, so no LLM judge:
 
 | Refusal recall | False refusals | Answers citing a correct span | Citation precision | Invented source ids |
 |---|---|---|---|---|
-| 14/14 | 8/48 (6 retrieval misses, 2 LLM) | 35/40 (0.875) | 0.779 | 0 |
+| 14/14 | 8/48 (6 retrieval misses, 2 LLM) | 37/40 (0.925) | 0.817 | 0 |
 
 Raw top-1 similarity does not separate answerable from unanswerable questions (ranges overlap),
 so refusal is left to the LLM rather than a score threshold.
