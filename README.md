@@ -11,6 +11,7 @@ uv sync
 docker compose up -d qdrant                          # vector DB, dashboard at http://localhost:6333/dashboard
 uv run videorag ingest <youtube-url-or-local-file>   # audio -> transcript -> chunks -> Qdrant (each stage cached)
 uv run videorag search "your question" --k 5 [--video <video_id>] [--full]
+uv run videorag ask "your question" [--k 5] [--show-sources]   # cited answer from a local LLM (Ollama)
 uv run pytest
 ```
 
@@ -26,6 +27,7 @@ Pipeline outputs live in `data/<video_id>/`: `meta.json`, `audio.wav`, `transcri
 | Chunking | sentence-aligned, 30–60 s windows with 10 s overlap; every chunk keeps `start_s`/`end_s` |
 | Embeddings | `BAAI/bge-small-en-v1.5` (sentence-transformers), cached per chunk id |
 | Vector store | Qdrant, deterministic point ids so re-indexing is idempotent |
+| Answering | Ollama `qwen2.5:14b`; sources passed as escaped `<source id="S1">` blocks, model cites `[S1]`, ids mapped back to deep links; transcripts treated as untrusted input; refuses with a fixed phrase |
 
 ## Evaluation
 
@@ -46,6 +48,16 @@ Every run is saved to `eval/results/` with its config and git revision.
 |---|---|---|---|---|
 | 0.500 | 0.729 | 0.792 | 0.875 | 0.631 |
 
+**Answer eval** (`uv run python eval/run_answers.py`), all 62 questions incl. 14 unanswerable,
+`qwen2.5:14b`, top-5 sources. Citations are checked against the gold time spans, so no LLM judge:
+
+| Refusal recall | False refusals | Answers citing a correct span | Citation precision | Invented source ids |
+|---|---|---|---|---|
+| 14/14 | 8/48 (6 retrieval misses, 2 LLM) | 35/40 (0.875) | 0.779 | 0 |
+
+Raw top-1 similarity does not separate answerable from unanswerable questions (ranges overlap),
+so refusal is left to the LLM rather than a score threshold.
+
 Main failure modes so far: ASR misspellings of names and terms (e.g. "Najdorf" → "Neidorf"),
 rare acronyms, and chunks that mix several topics in list-style videos.
 
@@ -53,7 +65,7 @@ rare acronyms, and chunks that mix several topics in list-style videos.
 
 - [x] 1. Ingest, transcribe, chunk, embed, retrieve (CLI)
 - [x] 2. Eval set + baseline metrics
-- [ ] 3. LLM answers with timestamp citations and refusals
+- [x] 3. LLM answers with timestamp citations and refusals
 - [ ] 4. Hybrid search (BM25 + dense) and reranking
 - [ ] 5. FastAPI + async ingestion jobs (Redis/Arq)
 - [ ] 6. Frames / OCR for slide-heavy lectures
