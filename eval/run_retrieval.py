@@ -16,9 +16,7 @@ from pathlib import Path
 
 from videorag.config import get_settings
 from videorag.eval_metrics import EvalItem, is_relevant, reciprocal_rank, summarize
-from videorag.index import get_client
-from videorag.index import search as dense_search
-from videorag.providers.embedder import get_embedder
+from videorag.retrieval import MODES, Retriever
 
 EVAL_DIR = Path(__file__).parent
 KS = [1, 3, 5, 10]
@@ -41,18 +39,19 @@ def main() -> None:
     ap.add_argument("--questions", type=Path, default=EVAL_DIR / "questions.jsonl")
     ap.add_argument("--k", type=int, default=max(KS), help="hits retrieved per question")
     ap.add_argument("--min-overlap", type=float, default=3.0)
-    ap.add_argument("--tag", default="dense")
+    ap.add_argument("--mode", choices=MODES, default="dense")
+    ap.add_argument("--tag", default=None, help="defaults to the mode name")
     args = ap.parse_args()
 
     settings = get_settings()
     items = [it for it in load_items(args.questions) if it.answerable]
-    client = get_client(settings)
-    embedder = get_embedder(settings)
+    args.tag = args.tag or args.mode
+    retriever = Retriever(settings)
 
     rows, by_kind, by_video = [], defaultdict(list), defaultdict(list)
     t0 = time.perf_counter()
     for it in items:
-        hits = dense_search(it.question, args.k, settings, embedder, client=client)
+        hits = retriever.search(it.question, args.k, mode=args.mode)
         rels = [
             is_relevant(h.payload["video_id"], (h.payload["start_s"], h.payload["end_s"]), it,
                         args.min_overlap)
@@ -90,7 +89,7 @@ def main() -> None:
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps({
         "tag": args.tag, "git": git_rev(), "questions": str(args.questions),
-        "config": {"embed_model": settings.embed_model, "k": args.k,
+        "config": {"mode": args.mode, "embed_model": settings.embed_model, "k": args.k,
                    "min_overlap_s": args.min_overlap, "chunk_min_s": settings.chunk_min_s,
                    "chunk_max_s": settings.chunk_max_s, "chunk_overlap_s": settings.chunk_overlap_s},
         "overall": overall, "per_kind": per_kind, "per_video": per_video, "per_question": rows,

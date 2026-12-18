@@ -5,8 +5,7 @@ import typer
 from videorag import ingest as ing
 from videorag.chunking import stage_chunk
 from videorag.config import get_settings
-from videorag.index import QdrantUnavailable, get_client, stage_index
-from videorag.index import search as dense_search
+from videorag.index import QdrantUnavailable, stage_index
 from videorag.models import fmt_ts
 from videorag.providers.llm import LLMUnavailable
 
@@ -57,19 +56,19 @@ def search(
     k: int = typer.Option(5, "--k", "-k", help="Number of chunks to return"),
     video: str | None = typer.Option(None, "--video", help="Restrict to one video_id"),
     full: bool = typer.Option(False, "--full", help="Print full chunk text"),
+    mode: str = typer.Option("dense", "--mode", help="Retrieval strategy: dense | bm25"),
 ):
-    """Dense top-k retrieval over indexed chunks (no LLM)."""
-    from videorag.providers.embedder import get_embedder
+    """Top-k retrieval over indexed chunks (no LLM)."""
+    from videorag.retrieval import Retriever
 
-    settings = get_settings()
-    client = get_client(settings)  # check Qdrant before the slow model load
+    retriever = Retriever(get_settings())  # checks Qdrant before any slow model load
     t0 = time.perf_counter()
-    embedder = get_embedder(settings)
+    retriever.search("warmup", 1, mode=mode)  # load model / build index outside the timing
     t1 = time.perf_counter()
-    hits = dense_search(query, k, settings, embedder, video_id=video, client=client)
+    hits = retriever.search(query, k, mode=mode, video_id=video)
     t2 = time.perf_counter()
 
-    typer.echo(f"query: {query!r}  (model load {t1 - t0:.1f}s, search {(t2 - t1) * 1000:.0f}ms)\n")
+    typer.echo(f"query: {query!r}  [{mode}]  (load {t1 - t0:.1f}s, search {(t2 - t1) * 1000:.0f}ms)\n")
     if not hits:
         typer.echo("No results. Did you run `videorag ingest` first?")
         return
@@ -87,16 +86,15 @@ def ask(
     k: int = typer.Option(5, "--k", "-k", help="Number of chunks given to the LLM"),
     video: str | None = typer.Option(None, "--video", help="Restrict to one video_id"),
     show_sources: bool = typer.Option(False, "--show-sources", help="Also list uncited sources"),
+    mode: str = typer.Option("dense", "--mode", help="Retrieval strategy: dense | bm25"),
 ):
     """Answer a question from the videos, citing timestamps (retrieval + local LLM)."""
     from videorag.answer import generate_answer
-    from videorag.providers.embedder import get_embedder
     from videorag.providers.llm import get_llm
+    from videorag.retrieval import Retriever
 
     settings = get_settings()
-    client = get_client(settings)
-    embedder = get_embedder(settings)
-    hits = dense_search(question, k, settings, embedder, video_id=video, client=client)
+    hits = Retriever(settings).search(question, k, mode=mode, video_id=video)
     ans = generate_answer(question, hits, get_llm(settings))
 
     typer.echo(f"\n{ans.text}\n")

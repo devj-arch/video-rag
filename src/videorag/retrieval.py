@@ -1,0 +1,84 @@
+"""One entry point for every retrieval strategy, so the CLI and the eval runners can switch with
+a flag (--mode) and be measured on identical questions.
+
+All modes return qdrant ScoredPoint objects (payload + score), so answer generation does not care
+which retriever produced them. Scores are NOT comparable across modes (cosine vs BM25).
+"""
+
+from qdrant_client import QdrantClient, models
+
+from videorag.bm25 import BM25, tokenize
+from videorag.config import Settings
+from videorag.index import get_client
+from videorag.index import search as dense_search
+from videorag.providers.embedder import Embedder
+
+MODES = ("dense", "bm25")
+
+
+class Retriever:
+    def __init__(self, settings: Settings, client: QdrantClient | None = None):
+        self.settings = settings
+        self.client = client or get_client(settings)
+        self._embedder: Embedder | None = None
+        self._bm25: BM25 | None = None
+        self._points: list[models.Record] = []
+
+    # ------------------------------------------------------------------ dense
+    @property
+    def embedder(self) -> Embedder:
+        if self._embedder is None:  # lazy: bm25-only runs never load the model
+            from videorag.providers.embedder import get_embedder
+
+            self._embedder = get_embedder(self.settings)
+        return self._embedder
+
+    def dense(self, query: str, k: int, video_id: str | None = None) -> list[models.ScoredPoint]:
+        return dense_search(query, k, self.settings, self.embedder, video_id, client=self.client)
+
+    # ------------------------------------------------------------------- bm25
+    def _load_bm25(self) -> BM25:
+        """Build the keyword index from the chunk texts stored in Qdrant (the single source of
+        truth). Built once per process: a long-running server must call refresh() after ingest."""
+        if self._bm25 is None:
+            points, offset = [], None
+            while True:
+                batch, offset = self.client.scroll(
+                    self.settings.qdrant_collection,
+                    limit=1000,
+                    offset=offset,
+                    with_payload=True,
+                    with_vectors=False,
+                )
+                points.extend(batch)
+                if offset is None:
+                    break
+            self._points = points
+            self._bm25 = BM25([tokenize(p.payload["text"]) for p in points])
+        return self._bm25
+
+    def refresh(self) -> None:
+        self._bm25 = None
+
+    def bm25(self, query: str, k: int, video_id: str | None = None) -> list[models.ScoredPoint]:
+        bm = self._load_bm25()
+        # with a video filter, rank everything and filter afterwards (corpus is small)
+        ranked = bm.top_k(tokenize(query), bm.n_docs if video_id else k)
+        hits = [
+            models.ScoredPoint(
+                id=self._points[i].id, version=0, score=s, payload=self._points[i].payload
+            )
+            for i, s in ranked
+            if video_id is None or self._points[i].payload["video_id"] == video_id
+        ]
+        return hits[:k]
+
+    # ---------------------------------------------------------------- dispatch
+    def search(
+        self, query: str, k: int, mode: str = "dense", video_id: str | None = None
+    ) -> list[models.ScoredPoint]:
+        if mode == "dense":
+            return self.dense(query, k, video_id)
+        if mode == "bm25":
+            return self.bm25(query, k, video_id)
+        raise ValueError(f"Unknown retrieval mode {mode!r}; choose from {MODES}")

@@ -19,11 +19,9 @@ from videorag.answer import generate_answer
 from videorag.answer_metrics import AnswerRecord, citation_stats, refusal_stats
 from videorag.config import get_settings
 from videorag.eval_metrics import is_relevant
-from videorag.index import get_client
-from videorag.index import search as dense_search
 from videorag.models import fmt_ts
-from videorag.providers.embedder import get_embedder
 from videorag.providers.llm import get_llm
+from videorag.retrieval import MODES, Retriever
 
 
 def main() -> None:
@@ -31,6 +29,7 @@ def main() -> None:
     ap.add_argument("--questions", type=Path, default=EVAL_DIR / "questions.jsonl")
     ap.add_argument("--k", type=int, default=5, help="sources given to the LLM")
     ap.add_argument("--min-overlap", type=float, default=3.0)
+    ap.add_argument("--mode", choices=MODES, default="dense")
     ap.add_argument("--tag", default="answers")
     ap.add_argument("--only", default="", help="comma-separated question ids (for quick checks)")
     args = ap.parse_args()
@@ -40,14 +39,13 @@ def main() -> None:
     if args.only:
         wanted = set(args.only.split(","))
         items = [it for it in items if it.id in wanted]
-    client = get_client(settings)
-    embedder = get_embedder(settings)
+    retriever = Retriever(settings)
     llm = get_llm(settings)
 
     records, rows = [], []
     t0 = time.perf_counter()
     for n, it in enumerate(items, 1):
-        hits = dense_search(it.question, args.k, settings, embedder, client=client)
+        hits = retriever.search(it.question, args.k, mode=args.mode)
         ans = generate_answer(it.question, hits, llm)
         rel = [
             is_relevant(s.video_id, (s.start_s, s.end_s), it, args.min_overlap)
@@ -102,7 +100,7 @@ def main() -> None:
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps({
         "tag": args.tag, "git": git_rev(), "questions": str(args.questions),
-        "config": {"llm_model": settings.llm_model, "embed_model": settings.embed_model,
+        "config": {"mode": args.mode, "llm_model": settings.llm_model, "embed_model": settings.embed_model,
                    "k": args.k, "min_overlap_s": args.min_overlap,
                    "llm_temperature": settings.llm_temperature, "llm_num_ctx": settings.llm_num_ctx},
         "refusal": ref, "citations": cit, "per_question": rows,
