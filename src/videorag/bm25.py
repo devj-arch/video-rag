@@ -13,7 +13,9 @@ how much long documents are penalised (b=0: not at all, b=1: fully). This idf va
 is always positive, so a term that occurs in every document still adds a little.
 """
 
+import math
 import re
+from collections import Counter
 
 # Small, deliberately conservative list: question words like "what"/"how" carry no signal for
 # matching transcript text, but domain words must never be dropped.
@@ -37,14 +39,41 @@ class BM25:
         self.k1 = k1
         self.b = b
         self.n_docs = len(docs)
-        # TODO: precompute per-document term frequencies, document lengths, avgdl, and idf
-        raise NotImplementedError
+        self.doc_lens = [len(d) for d in docs]
+        self.avgdl = sum(self.doc_lens) / self.n_docs if self.n_docs else 0.0
+        self.tfs = [Counter(d) for d in docs]
+
+        df: Counter[str] = Counter()
+        for tf in self.tfs:
+            df.update(tf.keys())
+
+        self.idf = {
+            term: math.log(1.0 + (self.n_docs - freq + 0.5) / (freq + 0.5))
+            for term, freq in df.items()
+        }
 
     def score(self, query: list[str]) -> list[float]:
         """BM25 score of every document for this query, in document order (len == n_docs).
         Repeated query terms count once; terms that occur in no document contribute 0."""
-        # TODO: implement
-        raise NotImplementedError
+        if not self.n_docs:
+            return []
+
+        terms = [t for t in set(query) if t in self.idf]
+        if not terms:
+            return [0.0] * self.n_docs
+
+        k1 = self.k1
+        b = self.b
+        scores: list[float] = []
+        for doc_tf, dl in zip(self.tfs, self.doc_lens):
+            norm = k1 * (1.0 - b + b * dl / self.avgdl)
+            s = 0.0
+            for t in terms:
+                tf = doc_tf.get(t, 0)
+                if tf:
+                    s += self.idf[t] * tf * (k1 + 1.0) / (tf + norm)
+            scores.append(s)
+        return scores
 
     def top_k(self, query: list[str], k: int) -> list[tuple[int, float]]:
         """(doc index, score) for the k best documents with score > 0, best first."""
