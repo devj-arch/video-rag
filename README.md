@@ -10,7 +10,7 @@ every model sits behind a provider interface so free and paid options can be ben
 uv sync
 docker compose up -d qdrant                          # vector DB, dashboard at http://localhost:6333/dashboard
 uv run videorag ingest <youtube-url-or-local-file>   # audio -> transcript -> chunks -> Qdrant (each stage cached)
-uv run videorag search "your question" --k 5 [--video <video_id>] [--full]
+uv run videorag search "your question" --k 5 [--mode dense|bm25|hybrid|rerank] [--video <id>]
 uv run videorag ask "your question" [--k 5] [--show-sources]   # cited answer from a local LLM (Ollama)
 uv run pytest
 ```
@@ -27,6 +27,7 @@ Pipeline outputs live in `data/<video_id>/`: `meta.json`, `audio.wav`, `transcri
 | Chunking | sentence-aligned, 30–60 s windows with 10 s overlap; every chunk keeps `start_s`/`end_s` |
 | Embeddings | `BAAI/bge-small-en-v1.5` (sentence-transformers), cached per chunk id |
 | Vector store | Qdrant, deterministic point ids so re-indexing is idempotent |
+| Retrieval | dense + BM25 (in-memory, built from Qdrant payloads) fused with RRF, top 20 reranked by `bge-reranker-v2-m3` |
 | Answering | Ollama `qwen2.5:14b`; sources passed as escaped `<source id="S1">` blocks, model cites `[S1]`, ids mapped back to deep links; transcripts treated as untrusted input; refuses with a fixed phrase |
 
 ## Evaluation
@@ -42,21 +43,40 @@ uv run python eval/run_retrieval.py --tag <name>     # prints Hit@k / MRR by que
 
 Every run is saved to `eval/results/` with its config and git revision.
 
-**Dense-retrieval baseline** (48 answerable questions, `baseline-v3`):
+**Retrieval** (48 answerable questions, labels `v3`; `uv run python eval/run_retrieval.py --mode <m>`):
 
-| Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR |
-|---|---|---|---|---|
-| 0.521 | 0.771 | 0.833 | 0.896 | 0.659 |
+| Mode | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR |
+|---|---|---|---|---|---|
+| dense (bge-small) | 0.521 | 0.771 | 0.833 | 0.896 | 0.659 |
+| bm25 | 0.625 | 0.750 | 0.854 | 0.917 | 0.719 |
+| hybrid (RRF of dense + bm25) | 0.583 | 0.812 | 0.917 | 0.979 | 0.720 |
+| rerank, bge-reranker-base | 0.729 | 0.854 | 0.854 | 0.938 | 0.801 |
+| **rerank, bge-reranker-v2-m3** (default) | **0.771** | **0.854** | **0.917** | **0.979** | **0.832** |
 
-**Answer eval** (`uv run python eval/run_answers.py`), all 62 questions incl. 14 unanswerable,
-`qwen2.5:14b`, top-5 sources. Citations are checked against the gold time spans, so no LLM judge:
+Dense and BM25 each win on 14 questions and lose on 14 others (paraphrases vs exact terms and
+acronyms); fused, every question's answer is in someone's top 5, which is why hybrid + rerank wins.
+The reranker scores 20 hybrid candidates in ~0.9 s on an M3.
 
-| Refusal recall | False refusals | Answers citing a correct span | Citation precision | Invented source ids |
-|---|---|---|---|---|
-| 14/14 | 8/48 (6 retrieval misses, 2 LLM) | 37/40 (0.925) | 0.817 | 0 |
+**Answers** (all 62 questions incl. 14 unanswerable, `qwen2.5:14b`, top-5 sources,
+`uv run python eval/run_answers.py --mode <m>`). Citations are checked against the gold time spans,
+so no LLM judge:
 
-Raw top-1 similarity does not separate answerable from unanswerable questions (ranges overlap),
-so refusal is left to the LLM rather than a score threshold.
+| Retrieval | Answered with a correct citation | False refusals | Unanswerable refused | Citation precision | Invented ids | LLM calls |
+|---|---|---|---|---|---|---|
+| dense | 37/48 | 8/48 | 14/14 | 0.817 | 0 | 62 |
+| rerank | 38/48 | 6/48 | 13/14* | 0.776 | 0 | 57 |
+
+\* the one "miss" (neg-02) is a refusal phrased with citations ("The videos do not provide the
+current value of the repo rate [S1][S2]"), which the scorer counts as an answer.
+
+Retrieval improved far more than answers did: with reranking the right chunk is usually S1, but
+the 14B model sometimes cites a neighbouring source or refuses on ASR-garbled terms
+(Najdorf → "Neidorf"). The LLM is now the bottleneck.
+
+Raw cosine similarity cannot separate answerable from unanswerable questions (ranges overlap);
+reranker scores separate off-topic questions (top score <= 0.0001 vs >= 0.0006 for every
+answerable one), so those are refused without an LLM call. On-topic questions the videos do not
+answer still score up to 0.32, so the prompt-level refusal remains the main mechanism.
 
 Main failure modes so far: ASR misspellings of names and terms (e.g. "Najdorf" → "Neidorf"),
 rare acronyms, and chunks that mix several topics in list-style videos.
@@ -66,7 +86,7 @@ rare acronyms, and chunks that mix several topics in list-style videos.
 - [x] 1. Ingest, transcribe, chunk, embed, retrieve (CLI)
 - [x] 2. Eval set + baseline metrics
 - [x] 3. LLM answers with timestamp citations and refusals
-- [ ] 4. Hybrid search (BM25 + dense) and reranking
+- [x] 4. Hybrid search (BM25 + dense) and reranking
 - [ ] 5. FastAPI + async ingestion jobs (Redis/Arq)
 - [ ] 6. Frames / OCR for slide-heavy lectures
 - [ ] 7. Observability + cost tracking
