@@ -14,7 +14,7 @@ from videorag.index import get_client
 from videorag.index import search as dense_search
 from videorag.providers.embedder import Embedder
 
-MODES = ("dense", "bm25", "hybrid")
+MODES = ("dense", "bm25", "hybrid", "rerank")
 
 
 class Retriever:
@@ -24,6 +24,7 @@ class Retriever:
         self._embedder: Embedder | None = None
         self._bm25: BM25 | None = None
         self._points: list[models.Record] = []
+        self._reranker = None
 
     # ------------------------------------------------------------------ dense
     @property
@@ -87,6 +88,26 @@ class Retriever:
             for pid, score in fused[:k]
         ]
 
+    # ----------------------------------------------------------------- rerank
+    @property
+    def reranker(self):
+        if self._reranker is None:
+            from videorag.providers.reranker import get_reranker
+
+            self._reranker = get_reranker(self.settings)
+        return self._reranker
+
+    def rerank(self, query: str, k: int, video_id: str | None = None) -> list[models.ScoredPoint]:
+        """Hybrid candidates reordered by the cross-encoder; score = reranker relevance in [0, 1]
+        (comparable across queries, unlike cosine/BM25/RRF scores)."""
+        cands = self.hybrid(query, max(k, self.settings.rerank_candidates), video_id)
+        scores = self.reranker.score(query, [h.payload["text"] for h in cands])
+        order = sorted(range(len(cands)), key=lambda i: -scores[i])
+        return [
+            models.ScoredPoint(id=cands[i].id, version=0, score=scores[i], payload=cands[i].payload)
+            for i in order[:k]
+        ]
+
     # ---------------------------------------------------------------- dispatch
     def search(
         self, query: str, k: int, mode: str = "dense", video_id: str | None = None
@@ -97,4 +118,6 @@ class Retriever:
             return self.bm25(query, k, video_id)
         if mode == "hybrid":
             return self.hybrid(query, k, video_id)
+        if mode == "rerank":
+            return self.rerank(query, k, video_id)
         raise ValueError(f"Unknown retrieval mode {mode!r}; choose from {MODES}")

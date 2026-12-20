@@ -1,0 +1,1245 @@
+{
+  "tag": "rerank-v3",
+  "git": "7962bea",
+  "questions": "/Users/devj/code/video-rag/eval/questions.jsonl",
+  "config": {
+    "mode": "rerank",
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "rerank_model": "BAAI/bge-reranker-v2-m3",
+    "k": 10,
+    "min_overlap_s": 3.0,
+    "chunk_min_s": 30.0,
+    "chunk_max_s": 60.0,
+    "chunk_overlap_s": 10.0
+  },
+  "overall": {
+    "hit@1": 0.7708333333333334,
+    "hit@3": 0.8541666666666666,
+    "hit@5": 0.9166666666666666,
+    "hit@10": 0.9791666666666666,
+    "mrr": 0.8322916666666668,
+    "n": 48
+  },
+  "per_kind": {
+    "asr-noise": {
+      "hit@1": 0.7692307692307693,
+      "hit@3": 0.8461538461538461,
+      "hit@5": 0.8461538461538461,
+      "hit@10": 0.9230769230769231,
+      "mrr": 0.8205128205128205,
+      "n": 13
+    },
+    "concept": {
+      "hit@1": 0.7,
+      "hit@3": 0.9,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "mrr": 0.8083333333333333,
+      "n": 10
+    },
+    "fact": {
+      "hit@1": 0.7333333333333333,
+      "hit@3": 0.8,
+      "hit@5": 0.8666666666666667,
+      "hit@10": 1.0,
+      "mrr": 0.8,
+      "n": 15
+    },
+    "paraphrase": {
+      "hit@1": 0.9,
+      "hit@3": 0.9,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "mrr": 0.9199999999999999,
+      "n": 10
+    }
+  },
+  "per_video": {
+    "CYpT2EtlPqY": {
+      "hit@1": 0.9090909090909091,
+      "hit@3": 0.9090909090909091,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "mrr": 0.9272727272727272,
+      "n": 11
+    },
+    "QCWKAQO5eQE": {
+      "hit@1": 0.6666666666666666,
+      "hit@3": 0.8888888888888888,
+      "hit@5": 0.8888888888888888,
+      "hit@10": 0.8888888888888888,
+      "mrr": 0.7777777777777778,
+      "n": 9
+    },
+    "local-e12d9bb98f9f": {
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "mrr": 1.0,
+      "n": 13
+    },
+    "local-f91e150bcc49": {
+      "hit@1": 0.5333333333333333,
+      "hit@3": 0.6666666666666666,
+      "hit@5": 0.8,
+      "hit@10": 1.0,
+      "mrr": 0.65,
+      "n": 15
+    }
+  },
+  "per_question": [
+    {
+      "id": "hs-01",
+      "kind": "fact",
+      "question": "Who issues the one rupee coin in India?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-e12d9bb98f9f",
+          0,
+          0.94
+        ],
+        [
+          "local-e12d9bb98f9f",
+          43,
+          0.003
+        ],
+        [
+          "CYpT2EtlPqY",
+          2921,
+          0.001
+        ]
+      ]
+    },
+    {
+      "id": "hs-02",
+      "kind": "concept",
+      "question": "What happens to lending when banks have to keep more money in reserve?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-e12d9bb98f9f",
+          43,
+          0.957
+        ],
+        [
+          "local-e12d9bb98f9f",
+          94,
+          0.034
+        ],
+        [
+          "local-e12d9bb98f9f",
+          0,
+          0.005
+        ]
+      ]
+    },
+    {
+      "id": "hs-03",
+      "kind": "asr-noise",
+      "question": "What is the repo rate?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-e12d9bb98f9f",
+          94,
+          0.055
+        ],
+        [
+          "local-e12d9bb98f9f",
+          43,
+          0.014
+        ],
+        [
+          "local-f91e150bcc49",
+          1088,
+          0.001
+        ]
+      ]
+    },
+    {
+      "id": "hs-04",
+      "kind": "paraphrase",
+      "question": "How does a change in policy rate eventually reach inflation?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-e12d9bb98f9f",
+          94,
+          0.875
+        ],
+        [
+          "local-e12d9bb98f9f",
+          43,
+          0.001
+        ],
+        [
+          "local-e12d9bb98f9f",
+          0,
+          0.001
+        ]
+      ]
+    },
+    {
+      "id": "arch-01",
+      "kind": "fact",
+      "question": "Do I need to watch this lecture to be able to build the app?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-f91e150bcc49",
+          0,
+          0.451
+        ],
+        [
+          "local-f91e150bcc49",
+          1728,
+          0.094
+        ],
+        [
+          "local-f91e150bcc49",
+          49,
+          0.003
+        ]
+      ]
+    },
+    {
+      "id": "arch-02",
+      "kind": "concept",
+      "question": "Why does the browser hold back cookies when a page calls an API living on a different port?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-f91e150bcc49",
+          468,
+          0.872
+        ],
+        [
+          "local-f91e150bcc49",
+          416,
+          0.866
+        ],
+        [
+          "local-f91e150bcc49",
+          362,
+          0.479
+        ]
+      ]
+    },
+    {
+      "id": "arch-03",
+      "kind": "fact",
+      "question": "Which kind of session mechanism did the instructor pick for logged-in users, and what did he avoid having to deal with by doing so?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-f91e150bcc49",
+          595,
+          0.001
+        ],
+        [
+          "local-f91e150bcc49",
+          1380,
+          0.0
+        ],
+        [
+          "local-f91e150bcc49",
+          313,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "arch-04",
+      "kind": "concept",
+      "question": "How does the development proxy make the browser happy about cookies when the API actually runs elsewhere?",
+      "first_rank": 3,
+      "rr": 0.3333333333333333,
+      "top": [
+        [
+          "local-f91e150bcc49",
+          851,
+          0.884
+        ],
+        [
+          "local-f91e150bcc49",
+          1380,
+          0.557
+        ],
+        [
+          "local-f91e150bcc49",
+          550,
+          0.174
+        ]
+      ]
+    },
+    {
+      "id": "arch-05",
+      "kind": "asr-noise",
+      "question": "What is CORS and what situation triggers it?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-f91e150bcc49",
+          702,
+          0.512
+        ],
+        [
+          "local-f91e150bcc49",
+          653,
+          0.397
+        ],
+        [
+          "local-f91e150bcc49",
+          763,
+          0.187
+        ]
+      ]
+    },
+    {
+      "id": "arch-06",
+      "kind": "concept",
+      "question": "Why do cross-origin and cookie problems vanish after deploying to Heroku?",
+      "first_rank": 2,
+      "rr": 0.5,
+      "top": [
+        [
+          "local-f91e150bcc49",
+          550,
+          0.514
+        ],
+        [
+          "local-f91e150bcc49",
+          851,
+          0.451
+        ],
+        [
+          "local-f91e150bcc49",
+          702,
+          0.017
+        ]
+      ]
+    },
+    {
+      "id": "arch-07",
+      "kind": "paraphrase",
+      "question": "Why might a company with a big dedicated backend team prefer not to bundle the UI and API together?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-f91e150bcc49",
+          207,
+          0.1
+        ],
+        [
+          "local-f91e150bcc49",
+          262,
+          0.009
+        ],
+        [
+          "local-f91e150bcc49",
+          148,
+          0.003
+        ]
+      ]
+    },
+    {
+      "id": "arch-08",
+      "kind": "fact",
+      "question": "Which file tells the dev server which paths to forward to the API?",
+      "first_rank": 8,
+      "rr": 0.125,
+      "top": [
+        [
+          "local-f91e150bcc49",
+          1418,
+          0.181
+        ],
+        [
+          "local-f91e150bcc49",
+          851,
+          0.016
+        ],
+        [
+          "local-f91e150bcc49",
+          1583,
+          0.011
+        ]
+      ]
+    },
+    {
+      "id": "arch-09",
+      "kind": "concept",
+      "question": "What happens to the user's original request while the proxy is talking to the API on their behalf?",
+      "first_rank": 4,
+      "rr": 0.25,
+      "top": [
+        [
+          "local-f91e150bcc49",
+          851,
+          0.233
+        ],
+        [
+          "local-f91e150bcc49",
+          1380,
+          0.215
+        ],
+        [
+          "local-f91e150bcc49",
+          550,
+          0.129
+        ]
+      ]
+    },
+    {
+      "id": "arch-10",
+      "kind": "concept",
+      "question": "Why does Google send the user back to port 3000 after login instead of the API's port?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-f91e150bcc49",
+          1277,
+          0.819
+        ],
+        [
+          "local-f91e150bcc49",
+          1326,
+          0.774
+        ],
+        [
+          "local-f91e150bcc49",
+          468,
+          0.488
+        ]
+      ]
+    },
+    {
+      "id": "arch-11",
+      "kind": "fact",
+      "question": "Where does the user end up once the API has finished logging them in?",
+      "first_rank": 4,
+      "rr": 0.25,
+      "top": [
+        [
+          "local-f91e150bcc49",
+          1380,
+          0.125
+        ],
+        [
+          "local-f91e150bcc49",
+          550,
+          0.059
+        ],
+        [
+          "local-f91e150bcc49",
+          1583,
+          0.056
+        ]
+      ]
+    },
+    {
+      "id": "arch-12",
+      "kind": "asr-noise",
+      "question": "Why is the callback route still forwarded by the create-react-app proxy even though it has extra path segments after /auth/google?",
+      "first_rank": 6,
+      "rr": 0.16666666666666666,
+      "top": [
+        [
+          "local-f91e150bcc49",
+          1181,
+          0.426
+        ],
+        [
+          "local-f91e150bcc49",
+          1088,
+          0.388
+        ],
+        [
+          "local-f91e150bcc49",
+          1230,
+          0.213
+        ]
+      ]
+    },
+    {
+      "id": "arch-13",
+      "kind": "concept",
+      "question": "What changes in the login flow in production compared to development?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-f91e150bcc49",
+          1477,
+          0.606
+        ],
+        [
+          "local-f91e150bcc49",
+          953,
+          0.096
+        ],
+        [
+          "local-f91e150bcc49",
+          851,
+          0.063
+        ]
+      ]
+    },
+    {
+      "id": "arch-14",
+      "kind": "fact",
+      "question": "What example of two unrelated sites does the instructor use to explain cross-site requests?",
+      "first_rank": 8,
+      "rr": 0.125,
+      "top": [
+        [
+          "local-f91e150bcc49",
+          653,
+          0.002
+        ],
+        [
+          "local-f91e150bcc49",
+          1683,
+          0.001
+        ],
+        [
+          "local-f91e150bcc49",
+          763,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "arch-15",
+      "kind": "paraphrase",
+      "question": "If I type a link like /auth/google with no domain, how does the browser know which server to contact?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-f91e150bcc49",
+          1088,
+          0.509
+        ],
+        [
+          "local-f91e150bcc49",
+          1039,
+          0.322
+        ],
+        [
+          "local-f91e150bcc49",
+          1531,
+          0.126
+        ]
+      ]
+    },
+    {
+      "id": "hs-05",
+      "kind": "fact",
+      "question": "Under which act does the central bank oversee foreign currency dealings, and when was it enacted?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-e12d9bb98f9f",
+          0,
+          0.738
+        ],
+        [
+          "local-e12d9bb98f9f",
+          43,
+          0.579
+        ],
+        [
+          "local-e12d9bb98f9f",
+          94,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "hs-06",
+      "kind": "fact",
+      "question": "What percentages are quoted for the two reserve requirements at present?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-e12d9bb98f9f",
+          43,
+          0.528
+        ],
+        [
+          "local-e12d9bb98f9f",
+          0,
+          0.0
+        ],
+        [
+          "local-f91e150bcc49",
+          148,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "hs-07",
+      "kind": "paraphrase",
+      "question": "Where do ordinary banks turn when they run short of funds?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-e12d9bb98f9f",
+          0,
+          0.136
+        ],
+        [
+          "local-e12d9bb98f9f",
+          43,
+          0.01
+        ],
+        [
+          "local-e12d9bb98f9f",
+          94,
+          0.007
+        ]
+      ]
+    },
+    {
+      "id": "hs-08",
+      "kind": "paraphrase",
+      "question": "What effect does the central bank purchasing government bonds have on liquidity in the system?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-e12d9bb98f9f",
+          94,
+          0.116
+        ],
+        [
+          "local-e12d9bb98f9f",
+          43,
+          0.061
+        ],
+        [
+          "local-e12d9bb98f9f",
+          0,
+          0.013
+        ]
+      ]
+    },
+    {
+      "id": "hs-09",
+      "kind": "concept",
+      "question": "Why do borrowers end up paying more when the central bank raises the rate it charges banks?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-e12d9bb98f9f",
+          94,
+          0.898
+        ],
+        [
+          "local-e12d9bb98f9f",
+          43,
+          0.025
+        ],
+        [
+          "local-e12d9bb98f9f",
+          0,
+          0.012
+        ]
+      ]
+    },
+    {
+      "id": "hs-10",
+      "kind": "paraphrase",
+      "question": "Apart from printing notes, what services does the central bank provide to the state?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-e12d9bb98f9f",
+          0,
+          0.34
+        ],
+        [
+          "local-e12d9bb98f9f",
+          43,
+          0.004
+        ],
+        [
+          "local-e12d9bb98f9f",
+          94,
+          0.002
+        ]
+      ]
+    },
+    {
+      "id": "hs-11",
+      "kind": "asr-noise",
+      "question": "What is OMO?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-e12d9bb98f9f",
+          94,
+          0.819
+        ],
+        [
+          "CYpT2EtlPqY",
+          1008,
+          0.006
+        ],
+        [
+          "QCWKAQO5eQE",
+          312,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "hs-12",
+      "kind": "fact",
+      "question": "Who gives the talk on central banking and monetary policy?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-e12d9bb98f9f",
+          0,
+          0.856
+        ],
+        [
+          "local-e12d9bb98f9f",
+          43,
+          0.005
+        ],
+        [
+          "local-e12d9bb98f9f",
+          94,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "hs-13",
+      "kind": "asr-noise",
+      "question": "What is SLR and what can banks hold to satisfy it?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "local-e12d9bb98f9f",
+          43,
+          0.931
+        ],
+        [
+          "local-e12d9bb98f9f",
+          0,
+          0.0
+        ],
+        [
+          "local-e12d9bb98f9f",
+          94,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "sp-01",
+      "kind": "fact",
+      "question": "Who can get the hardcover edition with colour illustrations, and where is it sold?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "CYpT2EtlPqY",
+          572,
+          0.855
+        ],
+        [
+          "CYpT2EtlPqY",
+          522,
+          0.021
+        ],
+        [
+          "CYpT2EtlPqY",
+          616,
+          0.001
+        ]
+      ]
+    },
+    {
+      "id": "sp-02",
+      "kind": "concept",
+      "question": "Why does the author avoid exclamation marks in his storytelling?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "CYpT2EtlPqY",
+          668,
+          0.435
+        ],
+        [
+          "CYpT2EtlPqY",
+          771,
+          0.003
+        ],
+        [
+          "CYpT2EtlPqY",
+          1213,
+          0.003
+        ]
+      ]
+    },
+    {
+      "id": "sp-03",
+      "kind": "fact",
+      "question": "How was the artwork for the book cover made?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "CYpT2EtlPqY",
+          905,
+          0.131
+        ],
+        [
+          "CYpT2EtlPqY",
+          522,
+          0.004
+        ],
+        [
+          "CYpT2EtlPqY",
+          1330,
+          0.002
+        ]
+      ]
+    },
+    {
+      "id": "sp-04",
+      "kind": "paraphrase",
+      "question": "Why did the first sage Pulaha approached refuse to hand over the hymn?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "CYpT2EtlPqY",
+          1687,
+          0.805
+        ],
+        [
+          "CYpT2EtlPqY",
+          1929,
+          0.509
+        ],
+        [
+          "CYpT2EtlPqY",
+          1744,
+          0.264
+        ]
+      ]
+    },
+    {
+      "id": "sp-05",
+      "kind": "fact",
+      "question": "Whose names are recorded as the seers of the seventh section, and who is named when the mantra's origin is invoked?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "CYpT2EtlPqY",
+          2395,
+          0.984
+        ],
+        [
+          "CYpT2EtlPqY",
+          2336,
+          0.034
+        ],
+        [
+          "CYpT2EtlPqY",
+          4469,
+          0.009
+        ]
+      ]
+    },
+    {
+      "id": "sp-06",
+      "kind": "fact",
+      "question": "How many verses did Durvasa bring forth, and did anyone invoke more than him?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "CYpT2EtlPqY",
+          4360,
+          0.999
+        ],
+        [
+          "CYpT2EtlPqY",
+          4317,
+          0.994
+        ],
+        [
+          "CYpT2EtlPqY",
+          2395,
+          0.971
+        ]
+      ]
+    },
+    {
+      "id": "sp-07",
+      "kind": "paraphrase",
+      "question": "Why would Atri not teach his own son the hymn even after the son had found peace?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "CYpT2EtlPqY",
+          3926,
+          0.64
+        ],
+        [
+          "CYpT2EtlPqY",
+          3880,
+          0.378
+        ],
+        [
+          "CYpT2EtlPqY",
+          1687,
+          0.232
+        ]
+      ]
+    },
+    {
+      "id": "sp-08",
+      "kind": "paraphrase",
+      "question": "What stopped the sage from ending his life by the river?",
+      "first_rank": 5,
+      "rr": 0.2,
+      "top": [
+        [
+          "CYpT2EtlPqY",
+          4411,
+          0.625
+        ],
+        [
+          "CYpT2EtlPqY",
+          2455,
+          0.191
+        ],
+        [
+          "CYpT2EtlPqY",
+          3373,
+          0.097
+        ]
+      ]
+    },
+    {
+      "id": "sp-09",
+      "kind": "asr-noise",
+      "question": "Who was Kandali's father, and which famous warrior sage came from his line?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "CYpT2EtlPqY",
+          3099,
+          0.791
+        ],
+        [
+          "CYpT2EtlPqY",
+          3158,
+          0.349
+        ],
+        [
+          "CYpT2EtlPqY",
+          2686,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "sp-10",
+      "kind": "asr-noise",
+      "question": "Where is the verse beginning 'drapey andhasaspate daridran neelalohita' chanted?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "CYpT2EtlPqY",
+          1989,
+          0.005
+        ],
+        [
+          "CYpT2EtlPqY",
+          3784,
+          0.002
+        ],
+        [
+          "CYpT2EtlPqY",
+          3833,
+          0.001
+        ]
+      ]
+    },
+    {
+      "id": "sp-11",
+      "kind": "asr-noise",
+      "question": "At what point does Vishnu make Durvasa recite 'namaste rudra manyave'?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "CYpT2EtlPqY",
+          3676,
+          0.749
+        ],
+        [
+          "CYpT2EtlPqY",
+          3632,
+          0.592
+        ],
+        [
+          "CYpT2EtlPqY",
+          4469,
+          0.472
+        ]
+      ]
+    },
+    {
+      "id": "ch-01",
+      "kind": "fact",
+      "question": "Which grandmaster made the king-walk meme opening famous, and what rating milestone did he reach with it?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "QCWKAQO5eQE",
+          0,
+          0.714
+        ],
+        [
+          "QCWKAQO5eQE",
+          415,
+          0.269
+        ],
+        [
+          "QCWKAQO5eQE",
+          108,
+          0.015
+        ]
+      ]
+    },
+    {
+      "id": "ch-02",
+      "kind": "paraphrase",
+      "question": "Which checkmate arrives sooner than any other from the starting position?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "QCWKAQO5eQE",
+          55,
+          0.841
+        ],
+        [
+          "QCWKAQO5eQE",
+          771,
+          0.005
+        ],
+        [
+          "QCWKAQO5eQE",
+          366,
+          0.004
+        ]
+      ]
+    },
+    {
+      "id": "ch-03",
+      "kind": "asr-noise",
+      "question": "What is Black's main idea in the Najdorf?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "QCWKAQO5eQE",
+          108,
+          0.965
+        ],
+        [
+          "QCWKAQO5eQE",
+          155,
+          0.355
+        ],
+        [
+          "QCWKAQO5eQE",
+          617,
+          0.018
+        ]
+      ]
+    },
+    {
+      "id": "ch-04",
+      "kind": "asr-noise",
+      "question": "Why do games against the Caro-Kann tend to last a long time?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "QCWKAQO5eQE",
+          513,
+          0.024
+        ],
+        [
+          "QCWKAQO5eQE",
+          771,
+          0.0
+        ],
+        [
+          "QCWKAQO5eQE",
+          870,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "ch-05",
+      "kind": "asr-noise",
+      "question": "What is the Pirc defense and what is its drawback?",
+      "first_rank": 2,
+      "rr": 0.5,
+      "top": [
+        [
+          "QCWKAQO5eQE",
+          822,
+          0.001
+        ],
+        [
+          "QCWKAQO5eQE",
+          617,
+          0.001
+        ],
+        [
+          "QCWKAQO5eQE",
+          771,
+          0.001
+        ]
+      ]
+    },
+    {
+      "id": "ch-06",
+      "kind": "asr-noise",
+      "question": "What is the R\u00e9ti opening?",
+      "first_rank": null,
+      "rr": 0.0,
+      "top": [
+        [
+          "QCWKAQO5eQE",
+          256,
+          0.004
+        ],
+        [
+          "QCWKAQO5eQE",
+          312,
+          0.004
+        ],
+        [
+          "QCWKAQO5eQE",
+          0,
+          0.003
+        ]
+      ]
+    },
+    {
+      "id": "ch-07",
+      "kind": "concept",
+      "question": "How can the English opening be used to steer an opponent into a line you actually want?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "QCWKAQO5eQE",
+          366,
+          0.817
+        ],
+        [
+          "QCWKAQO5eQE",
+          415,
+          0.328
+        ],
+        [
+          "QCWKAQO5eQE",
+          565,
+          0.024
+        ]
+      ]
+    },
+    {
+      "id": "ch-08",
+      "kind": "asr-noise",
+      "question": "What did Nepomniachtchi's choice of opening do to Carlsen in the 2021 championship?",
+      "first_rank": 1,
+      "rr": 1.0,
+      "top": [
+        [
+          "QCWKAQO5eQE",
+          256,
+          0.986
+        ],
+        [
+          "QCWKAQO5eQE",
+          155,
+          0.16
+        ],
+        [
+          "QCWKAQO5eQE",
+          203,
+          0.145
+        ]
+      ]
+    },
+    {
+      "id": "ch-09",
+      "kind": "fact",
+      "question": "What happened to the speaker's rating after abandoning the Italian for the meme opening?",
+      "first_rank": 2,
+      "rr": 0.5,
+      "top": [
+        [
+          "QCWKAQO5eQE",
+          0,
+          0.087
+        ],
+        [
+          "QCWKAQO5eQE",
+          312,
+          0.008
+        ],
+        [
+          "QCWKAQO5eQE",
+          771,
+          0.004
+        ]
+      ]
+    }
+  ]
+}

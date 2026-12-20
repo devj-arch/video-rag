@@ -100,7 +100,8 @@ def main() -> None:
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps({
         "tag": args.tag, "git": git_rev(), "questions": str(args.questions),
-        "config": {"mode": args.mode, "llm_model": settings.llm_model, "embed_model": settings.embed_model,
+        "config": {"mode": args.mode, "llm_model": settings.llm_model,
+                   "rerank_model": settings.rerank_model if args.mode == "rerank" else None, "embed_model": settings.embed_model,
                    "k": args.k, "min_overlap_s": args.min_overlap,
                    "llm_temperature": settings.llm_temperature, "llm_num_ctx": settings.llm_num_ctx},
         "refusal": ref, "citations": cit, "per_question": rows,

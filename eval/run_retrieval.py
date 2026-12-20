@@ -89,7 +89,8 @@ def main() -> None:
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps({
         "tag": args.tag, "git": git_rev(), "questions": str(args.questions),
-        "config": {"mode": args.mode, "embed_model": settings.embed_model, "k": args.k,
+        "config": {"mode": args.mode, "embed_model": settings.embed_model,
+                   "rerank_model": settings.rerank_model if args.mode == "rerank" else None, "k": args.k,
                    "min_overlap_s": args.min_overlap, "chunk_min_s": settings.chunk_min_s,
                    "chunk_max_s": settings.chunk_max_s, "chunk_overlap_s": settings.chunk_overlap_s},
         "overall": overall, "per_kind": per_kind, "per_video": per_video, "per_question": rows,

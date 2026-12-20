@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     # Hybrid retrieval + reranking (step 4)
     hybrid_candidates: int = 30  # per retriever, before fusion
     rrf_k: int = 60
+    rerank_provider: str = "cross-encoder"
+    rerank_model: str = "BAAI/bge-reranker-v2-m3"  # base: Hit@1 .729 vs .771, 3x faster
+    rerank_candidates: int = 20  # hybrid hits handed to the cross-encoder
 
     # Answer generation (step 3)
     llm_provider: str = "ollama"
