@@ -28,6 +28,10 @@ class Settings(BaseSettings):
     qdrant_url: str = "http://localhost:6333"
     qdrant_collection: str = "chunks"
 
+    # Hybrid retrieval + reranking (step 4)
+    hybrid_candidates: int = 30  # per retriever, before fusion
+    rrf_k: int = 60
+
     # Answer generation (step 3)
     llm_provider: str = "ollama"
     llm_model: str = "qwen2.5:14b"

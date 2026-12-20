@@ -56,7 +56,7 @@ def search(
     k: int = typer.Option(5, "--k", "-k", help="Number of chunks to return"),
     video: str | None = typer.Option(None, "--video", help="Restrict to one video_id"),
     full: bool = typer.Option(False, "--full", help="Print full chunk text"),
-    mode: str = typer.Option("dense", "--mode", help="Retrieval strategy: dense | bm25"),
+    mode: str = typer.Option("dense", "--mode", help="Retrieval strategy: dense | bm25 | hybrid"),
 ):
     """Top-k retrieval over indexed chunks (no LLM)."""
     from videorag.retrieval import Retriever
@@ -86,7 +86,7 @@ def ask(
     k: int = typer.Option(5, "--k", "-k", help="Number of chunks given to the LLM"),
     video: str | None = typer.Option(None, "--video", help="Restrict to one video_id"),
     show_sources: bool = typer.Option(False, "--show-sources", help="Also list uncited sources"),
-    mode: str = typer.Option("dense", "--mode", help="Retrieval strategy: dense | bm25"),
+    mode: str = typer.Option("dense", "--mode", help="Retrieval strategy: dense | bm25 | hybrid"),
 ):
     """Answer a question from the videos, citing timestamps (retrieval + local LLM)."""
     from videorag.answer import generate_answer

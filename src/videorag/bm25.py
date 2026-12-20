@@ -80,3 +80,4 @@ class BM25:
         scores = self.score(query)
         ranked = sorted((i for i, s in enumerate(scores) if s > 0), key=lambda i: -scores[i])
         return [(i, scores[i]) for i in ranked[:k]]
+

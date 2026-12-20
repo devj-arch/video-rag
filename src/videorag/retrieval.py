@@ -9,11 +9,12 @@ from qdrant_client import QdrantClient, models
 
 from videorag.bm25 import BM25, tokenize
 from videorag.config import Settings
+from videorag.fusion import rrf
 from videorag.index import get_client
 from videorag.index import search as dense_search
 from videorag.providers.embedder import Embedder
 
-MODES = ("dense", "bm25")
+MODES = ("dense", "bm25", "hybrid")
 
 
 class Retriever:
@@ -73,6 +74,19 @@ class Retriever:
         ]
         return hits[:k]
 
+    # ----------------------------------------------------------------- hybrid
+    def hybrid(self, query: str, k: int, video_id: str | None = None) -> list[models.ScoredPoint]:
+        """Dense + BM25 fused with RRF. Each retriever contributes its top `hybrid_candidates`;
+        the returned score is the RRF score (only meaningful for ordering)."""
+        n = max(k, self.settings.hybrid_candidates)
+        lists = [self.dense(query, n, video_id), self.bm25(query, n, video_id)]
+        by_id = {h.id: h for hits in lists for h in hits}
+        fused = rrf([[h.id for h in hits] for hits in lists], k=self.settings.rrf_k)
+        return [
+            models.ScoredPoint(id=pid, version=0, score=score, payload=by_id[pid].payload)
+            for pid, score in fused[:k]
+        ]
+
     # ---------------------------------------------------------------- dispatch
     def search(
         self, query: str, k: int, mode: str = "dense", video_id: str | None = None
@@ -81,4 +95,6 @@ class Retriever:
             return self.dense(query, k, video_id)
         if mode == "bm25":
             return self.bm25(query, k, video_id)
+        if mode == "hybrid":
+            return self.hybrid(query, k, video_id)
         raise ValueError(f"Unknown retrieval mode {mode!r}; choose from {MODES}")
