@@ -29,7 +29,7 @@ def main() -> None:
     ap.add_argument("--questions", type=Path, default=EVAL_DIR / "questions.jsonl")
     ap.add_argument("--k", type=int, default=5, help="sources given to the LLM")
     ap.add_argument("--min-overlap", type=float, default=3.0)
-    ap.add_argument("--mode", choices=MODES, default="dense")
+    ap.add_argument("--mode", choices=MODES, default="rerank")
     ap.add_argument("--tag", default="answers")
     ap.add_argument("--only", default="", help="comma-separated question ids (for quick checks)")
     args = ap.parse_args()
@@ -46,7 +46,8 @@ def main() -> None:
     t0 = time.perf_counter()
     for n, it in enumerate(items, 1):
         hits = retriever.search(it.question, args.k, mode=args.mode)
-        ans = generate_answer(it.question, hits, llm)
+        ans = generate_answer(it.question, hits, llm, retriever.refuse_below(args.mode))
+        lat = ans.llm.latency_s if ans.llm else 0.0
         rel = [
             is_relevant(s.video_id, (s.start_s, s.end_s), it, args.min_overlap)
             for s in ans.cited
@@ -61,7 +62,7 @@ def main() -> None:
                                     n_unknown=len(ans.unknown_ids)))
         verdict = ("refused" if ans.refused else "answered") + ("" if it.answerable else " (neg)")
         print(f"[{n:>2}/{len(items)}] {it.id:<12} {verdict:<16} cited={[s.sid for s in ans.cited]} "
-              f"rel={rel} {ans.llm.latency_s:.1f}s", flush=True)
+              f"rel={rel} {lat:.1f}s{'' if ans.llm else ' (gated, no LLM call)'}", flush=True)
         rows.append({
             "id": it.id, "kind": it.kind, "answerable": it.answerable, "question": it.question,
             "answer": ans.text, "refused": ans.refused, "gold_retrieved": gold_retrieved,
@@ -70,8 +71,11 @@ def main() -> None:
             "unknown_ids": ans.unknown_ids,
             "retrieved": [(s.sid, s.video_id, round(s.start_s), round(s.score, 3))
                           for s in ans.sources],
-            "prompt_tokens": ans.llm.prompt_tokens, "completion_tokens": ans.llm.completion_tokens,
-            "latency_s": round(ans.llm.latency_s, 2),
+            "llm_called": ans.llm is not None,
+            "top_score": round(ans.sources[0].score, 4) if ans.sources else None,
+            "prompt_tokens": ans.llm.prompt_tokens if ans.llm else 0,
+            "completion_tokens": ans.llm.completion_tokens if ans.llm else 0,
+            "latency_s": round(lat, 2),
         })
     elapsed = time.perf_counter() - t0
 
@@ -104,7 +108,8 @@ def main() -> None:
                    "rerank_model": settings.rerank_model if args.mode == "rerank" else None, "embed_model": settings.embed_model,
                    "k": args.k, "min_overlap_s": args.min_overlap,
                    "llm_temperature": settings.llm_temperature, "llm_num_ctx": settings.llm_num_ctx},
-        "refusal": ref, "citations": cit, "per_question": rows,
+        "refusal": ref, "citations": cit,
+        "llm_calls": sum(r["llm_called"] for r in rows), "per_question": rows,
     }, indent=2))
     print(f"saved {out}")
 

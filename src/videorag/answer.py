@@ -130,8 +130,25 @@ def build_user_message(question: str, sources: list[Source]) -> str:
     return f"{format_sources(sources)}\n\nQuestion: {question}"
 
 
-def generate_answer(question: str, hits: list[models.ScoredPoint], llm: LLM) -> Answer:
+def generate_answer(
+    question: str,
+    hits: list[models.ScoredPoint],
+    llm: LLM,
+    refuse_below: float | None = None,
+) -> Answer:
+    """Retrieved hits -> cited answer. If `refuse_below` is set and no hit scores at least that
+    much (only meaningful for calibrated reranker scores), refuse without calling the LLM."""
     sources = to_sources(hits)
+    if not sources or (refuse_below is not None and sources[0].score < refuse_below):
+        return Answer(
+            question=question,
+            text=REFUSAL,
+            sources=sources,
+            cited=[],
+            unknown_ids=[],
+            refused=True,
+            llm=None,
+        )
     result = llm.generate(SYSTEM_PROMPT, build_user_message(question, sources))
     cited, unknown = extract_citations(result.text, sources)
     return Answer(

@@ -39,7 +39,7 @@ def main() -> None:
     ap.add_argument("--questions", type=Path, default=EVAL_DIR / "questions.jsonl")
     ap.add_argument("--k", type=int, default=max(KS), help="hits retrieved per question")
     ap.add_argument("--min-overlap", type=float, default=3.0)
-    ap.add_argument("--mode", choices=MODES, default="dense")
+    ap.add_argument("--mode", choices=MODES, default="rerank")
     ap.add_argument("--tag", default=None, help="defaults to the mode name")
     args = ap.parse_args()
 

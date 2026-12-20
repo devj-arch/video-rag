@@ -18,7 +18,9 @@ def _root() -> None:
 
 
 @app.command()
-def ingest(source: str = typer.Argument(..., help="YouTube URL or path to a local video/audio file")):
+def ingest(
+    source: str = typer.Argument(..., help="YouTube URL or path to a local video/audio file"),
+):
     """Download/extract audio and transcribe it (cached under data/<video_id>/)."""
     settings = get_settings()
 
@@ -47,7 +49,9 @@ def ingest(source: str = typer.Argument(..., help="YouTube URL or path to a loca
     t0 = time.perf_counter()
     n_pts, did = stage_index(meta, cpath, settings)
     note = f"{time.perf_counter() - t0:.1f}s" if did else "already indexed"
-    typer.echo(f"[index]      {settings.qdrant_collection} @ {settings.qdrant_url}  ({n_pts} points, {note})")
+    typer.echo(
+        f"[index]      {settings.qdrant_collection} @ {settings.qdrant_url}  ({n_pts} points, {note})"
+    )
 
 
 @app.command()
@@ -56,7 +60,9 @@ def search(
     k: int = typer.Option(5, "--k", "-k", help="Number of chunks to return"),
     video: str | None = typer.Option(None, "--video", help="Restrict to one video_id"),
     full: bool = typer.Option(False, "--full", help="Print full chunk text"),
-    mode: str = typer.Option("dense", "--mode", help="Retrieval strategy: dense | bm25 | hybrid | rerank"),
+    mode: str | None = typer.Option(
+        None, "--mode", help="dense | bm25 | hybrid | rerank (default: settings.retrieval_mode)"
+    ),
 ):
     """Top-k retrieval over indexed chunks (no LLM)."""
     from videorag.retrieval import Retriever
@@ -68,7 +74,9 @@ def search(
     hits = retriever.search(query, k, mode=mode, video_id=video)
     t2 = time.perf_counter()
 
-    typer.echo(f"query: {query!r}  [{mode}]  (load {t1 - t0:.1f}s, search {(t2 - t1) * 1000:.0f}ms)\n")
+    typer.echo(
+        f"query: {query!r}  [{mode or retriever.settings.retrieval_mode}]  (load {t1 - t0:.1f}s, search {(t2 - t1) * 1000:.0f}ms)\n"
+    )
     if not hits:
         typer.echo("No results. Did you run `videorag ingest` first?")
         return
@@ -86,7 +94,9 @@ def ask(
     k: int = typer.Option(5, "--k", "-k", help="Number of chunks given to the LLM"),
     video: str | None = typer.Option(None, "--video", help="Restrict to one video_id"),
     show_sources: bool = typer.Option(False, "--show-sources", help="Also list uncited sources"),
-    mode: str = typer.Option("dense", "--mode", help="Retrieval strategy: dense | bm25 | hybrid | rerank"),
+    mode: str | None = typer.Option(
+        None, "--mode", help="dense | bm25 | hybrid | rerank (default: settings.retrieval_mode)"
+    ),
 ):
     """Answer a question from the videos, citing timestamps (retrieval + local LLM)."""
     from videorag.answer import generate_answer
@@ -94,8 +104,9 @@ def ask(
     from videorag.retrieval import Retriever
 
     settings = get_settings()
-    hits = Retriever(settings).search(question, k, mode=mode, video_id=video)
-    ans = generate_answer(question, hits, get_llm(settings))
+    retriever = Retriever(settings)
+    hits = retriever.search(question, k, mode=mode, video_id=video)
+    ans = generate_answer(question, hits, get_llm(settings), retriever.refuse_below(mode))
 
     typer.echo(f"\n{ans.text}\n")
     if ans.cited:

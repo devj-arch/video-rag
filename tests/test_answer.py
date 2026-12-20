@@ -96,3 +96,30 @@ class TestIsRefusal:
 
     def test_ordinary_answer(self):
         assert not is_refusal("RBI issues notes [S1].", [src(1)])
+
+
+class _NoCallLLM:
+    name = "stub"
+
+    def generate(self, system, user):
+        raise AssertionError("LLM must not be called when the gate refuses")
+
+
+def _hit(score):
+    from qdrant_client import models
+
+    payload = {"video_id": "v", "title": "T", "start_s": 0.0, "end_s": 30.0, "url": "u", "text": "x"}
+    return models.ScoredPoint(id=1, version=0, score=score, payload=payload)
+
+
+class TestRefusalGate:
+    def test_low_top_score_refuses_without_llm(self):
+        from videorag.answer import REFUSAL, generate_answer
+
+        ans = generate_answer("q?", [_hit(0.0001)], _NoCallLLM(), refuse_below=0.0003)
+        assert ans.refused and ans.text == REFUSAL and ans.llm is None
+
+    def test_no_hits_refuses_without_llm(self):
+        from videorag.answer import generate_answer
+
+        assert generate_answer("q?", [], _NoCallLLM()).refused

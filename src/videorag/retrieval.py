@@ -108,10 +108,16 @@ class Retriever:
             for i in order[:k]
         ]
 
+    def refuse_below(self, mode: str | None = None) -> float | None:
+        """Score threshold for refusing without the LLM; only reranker scores are calibrated."""
+        mode = mode or self.settings.retrieval_mode
+        return self.settings.refuse_below_rerank if mode == "rerank" else None
+
     # ---------------------------------------------------------------- dispatch
     def search(
-        self, query: str, k: int, mode: str = "dense", video_id: str | None = None
+        self, query: str, k: int, mode: str | None = None, video_id: str | None = None
     ) -> list[models.ScoredPoint]:
+        mode = mode or self.settings.retrieval_mode
         if mode == "dense":
             return self.dense(query, k, video_id)
         if mode == "bm25":
