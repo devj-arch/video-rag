@@ -51,7 +51,6 @@ class Settings(BaseSettings):
 
     # API + background jobs (step 5)
     redis_url: str = "redis://localhost:6379"
-    api_default_k: int = 5
 
     def video_dir(self, video_id: str) -> Path:
         return self.data_dir / video_id

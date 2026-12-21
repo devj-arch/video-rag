@@ -18,6 +18,20 @@ def is_url(source: str) -> bool:
     return source.startswith(("http://", "https://"))
 
 
+def expand_source(source: str) -> list[str]:
+    """A playlist URL -> one watch URL per video; anything else -> [source].
+    Only URLs with list= are looked up, so single videos cost no extra network call."""
+    if not (is_url(source) and "list=" in source):
+        return [source]
+    import yt_dlp
+
+    with yt_dlp.YoutubeDL({"quiet": True, "extract_flat": "in_playlist"}) as ydl:
+        info = ydl.extract_info(source, download=False)
+    if info.get("_type") != "playlist":
+        return [source]
+    return [f"https://www.youtube.com/watch?v={e['id']}" for e in info["entries"] if e]
+
+
 def _file_id(path: Path) -> str:
     """Stable id from file *content*, so renaming/moving the file doesn't re-ingest it."""
     h = hashlib.sha1()

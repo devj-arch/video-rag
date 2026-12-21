@@ -120,6 +120,16 @@ def serve(
     uvicorn.run(create_app(warmup=warmup), host=host, port=port)
 
 
+@app.command()
+def worker():
+    """Run the background ingest worker (needs Redis: docker compose up -d redis)."""
+    from arq import run_worker
+
+    from videorag.worker import WorkerSettings
+
+    run_worker(WorkerSettings)
+
+
 def main() -> None:
     try:
         app()

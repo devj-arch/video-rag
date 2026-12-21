@@ -12,22 +12,28 @@ Design notes:
   search notices the catalog changed and rebuilds the in-memory BM25 index.
 """
 
+import asyncio
+import re
+import shutil
 import threading
 import time
+import uuid
 from contextlib import asynccontextmanager
 from typing import Literal
 
 import httpx
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from videorag.answer import Source, generate_answer, to_sources
 from videorag.config import Settings, get_settings
-from videorag.db import DB
+from videorag.db import DB, JobRow
 from videorag.index import QdrantUnavailable, get_client
+from videorag.ingest import expand_source, is_url
 from videorag.providers.llm import LLM, LLMUnavailable, get_llm
+from videorag.worker import ArqQueue, JobQueue, QueueUnavailable
 
 Mode = Literal["dense", "bm25", "hybrid", "rerank"]
 
@@ -94,6 +100,26 @@ class VideoOut(BaseModel):
     indexed_at: float
 
 
+class IngestRequest(BaseModel):
+    source: str = Field(min_length=1, max_length=2000, description="YouTube video or playlist URL")
+
+
+class JobOut(BaseModel):
+    id: str
+    source: str
+    status: str
+    stage: str | None
+    message: str | None
+    video_id: str | None
+    error: str | None
+    created_at: float
+    updated_at: float
+
+
+def _job_out(j: JobRow) -> JobOut:
+    return JobOut(**j.__dict__)
+
+
 # ----------------------------------------------------------------- services
 class Services:
     """Long-lived objects shared by all requests. Built lazily, so /health still answers while
@@ -151,10 +177,12 @@ def create_app(
     db: DB | None = None,
     retriever=None,
     llm: LLM | None = None,
+    queue: JobQueue | None = None,
     warmup: bool = False,
 ) -> FastAPI:
     settings = settings or get_settings()
     svc = Services(settings, db or DB(settings.db_path), retriever, llm)
+    queue = queue or ArqQueue(settings.redis_url)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -164,6 +192,8 @@ def create_app(
             except QdrantUnavailable as e:  # keep serving /health so the problem is visible
                 print(f"warmup skipped: {e}")
         yield
+        if close := getattr(queue, "close", None):
+            await close()
 
     app = FastAPI(title="Ask Your Videos", version="0.1.0", lifespan=lifespan)
     app.state.svc = svc
@@ -176,6 +206,7 @@ def create_app(
 
     @app.exception_handler(QdrantUnavailable)
     @app.exception_handler(LLMUnavailable)
+    @app.exception_handler(QueueUnavailable)
     async def _unavailable(request: Request, exc: Exception):
         return JSONResponse(status_code=503, content={"detail": str(exc)})
 
@@ -196,6 +227,13 @@ def create_app(
             out["ollama"] = "ok"
         except httpx.HTTPError:
             out["ollama"] = "down"
+        try:
+            import redis
+
+            redis.Redis.from_url(settings.redis_url, socket_connect_timeout=1).ping()
+            out["redis"] = "ok"
+        except redis.RedisError:
+            out["redis"] = "down"
         if "down" in out.values():
             out["status"] = "degraded"
         return out
@@ -245,5 +283,51 @@ def create_app(
             if ans.llm
             else None,
         )
+
+    # ------------------------------------------------------------------ jobs
+    async def _submit(source: str) -> JobRow:
+        if active := svc.db.active_job_for(source):
+            return active  # already queued/running: don't ingest twice
+        job = svc.db.create_job(source)
+        try:
+            await queue.enqueue(job.id, source)
+        except QueueUnavailable as e:
+            svc.db.update_job(job.id, status="failed", error=str(e))
+            raise
+        return job
+
+    @app.post("/jobs/ingest", status_code=202)
+    async def ingest(req: IngestRequest) -> list[JobOut]:
+        """Queue a YouTube video, or every video of a playlist. Local files go through
+        /jobs/upload: the API never reads arbitrary paths on the server."""
+        if not is_url(req.source):
+            raise HTTPException(400, "source must be an http(s) URL; upload files to /jobs/upload")
+        try:
+            sources = await asyncio.to_thread(expand_source, req.source)
+        except Exception as e:  # yt-dlp: private/removed playlist, bad URL, network
+            raise HTTPException(400, f"Could not read {req.source!r}: {e}") from e
+        return [_job_out(await _submit(src)) for src in sources]
+
+    @app.post("/jobs/upload", status_code=202)
+    async def upload(file: UploadFile) -> list[JobOut]:
+        """Upload a video/audio file and queue it. The video id comes from the file's content,
+        so uploading the same file twice reuses the cached transcript."""
+        # keep only a safe basename: no separators, no leading dots (so never "." or "..")
+        name = re.sub(r"[^\w.\- ]", "_", file.filename or "")[-120:].lstrip(". ") or "upload"
+        dest = settings.data_dir / "uploads" / uuid.uuid4().hex[:8] / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with dest.open("wb") as out:
+            await asyncio.to_thread(shutil.copyfileobj, file.file, out)
+        return [_job_out(await _submit(str(dest.resolve())))]
+
+    @app.get("/jobs")
+    def jobs(limit: int = 50) -> list[JobOut]:
+        return [_job_out(j) for j in svc.db.list_jobs(min(max(limit, 1), 500))]
+
+    @app.get("/jobs/{job_id}")
+    def job(job_id: str) -> JobOut:
+        if (j := svc.db.get_job(job_id)) is None:
+            raise HTTPException(404, f"Unknown job {job_id!r}")
+        return _job_out(j)
 
     return app

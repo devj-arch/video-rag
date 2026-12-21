@@ -142,6 +142,16 @@ class DB:
             r = c.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone()
         return JobRow(**dict(r)) if r else None
 
+    def active_job_for(self, source: str) -> JobRow | None:
+        """A queued or running job for this source, so double-submits don't ingest twice."""
+        with self._conn() as c:
+            r = c.execute(
+                "SELECT * FROM jobs WHERE source = ? AND status IN ('queued', 'running') "
+                "ORDER BY created_at DESC LIMIT 1",
+                (source,),
+            ).fetchone()
+        return JobRow(**dict(r)) if r else None
+
     def list_jobs(self, limit: int = 50) -> list[JobRow]:
         with self._conn() as c:
             rows = c.execute(

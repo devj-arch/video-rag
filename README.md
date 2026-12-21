@@ -15,6 +15,32 @@ uv run videorag ask "your question" [--k 5] [--show-sources]   # cited answer fr
 uv run pytest
 ```
 
+### HTTP API
+
+```bash
+docker compose up -d                  # qdrant + redis
+uv run videorag worker                # background ingest worker (one job at a time)
+uv run videorag serve                 # API on http://localhost:8000, OpenAPI docs at /docs
+```
+
+| Endpoint | |
+|---|---|
+| `POST /ask` | `{question, k?, video_id?, mode?}` → answer with `[S#]` markers, sources (deep link, `cited` flag), timings, token counts |
+| `POST /search` | same body, retrieval only |
+| `POST /jobs/ingest` | `{source: <YouTube video or playlist URL>}` → 202 + one job per video |
+| `POST /jobs/upload` | multipart file → 202 + job (local paths are never accepted over HTTP) |
+| `GET /jobs/{id}`, `GET /jobs` | `queued → running (stage: resolve/audio/transcribe/chunk/index) → done/failed` |
+| `GET /videos`, `GET /health` | catalog; Qdrant/Ollama/Redis status |
+
+The API only records a job (SQLite) and enqueues its id (Redis/arq); the worker runs the cached
+pipeline and writes progress back to SQLite. Submitting a source that is already queued or running
+returns the existing job. After a job finishes, the next query sees the catalog changed and rebuilds
+the in-memory BM25 index. Retrieval runs under a lock (PyTorch on MPS is not thread-safe); the
+LLM call does not.
+
+Measured on an M3 (warm, 10 eval questions): retrieval p50 1.06 s, LLM p50 11.1 s, 3 of 10 refused
+without an LLM call; a 90 s uploaded clip went queued → done in 26 s.
+
 Pipeline outputs live in `data/<video_id>/`: `meta.json`, `audio.wav`, `transcript.json`,
 `chunks.json`, `embeddings.<model>.npz`. Delete a file to force that stage (and later ones) to rerun.
 
@@ -28,6 +54,7 @@ Pipeline outputs live in `data/<video_id>/`: `meta.json`, `audio.wav`, `transcri
 | Embeddings | `BAAI/bge-small-en-v1.5` (sentence-transformers), cached per chunk id |
 | Vector store | Qdrant, deterministic point ids so re-indexing is idempotent |
 | Retrieval | dense + BM25 (in-memory, built from Qdrant payloads) fused with RRF, top 20 reranked by `bge-reranker-v2-m3` |
+| Metadata / jobs | SQLite (video catalog, job status) + Redis/arq queue, FastAPI |
 | Answering | Ollama `qwen2.5:14b`; sources passed as escaped `<source id="S1">` blocks, model cites `[S1]`, ids mapped back to deep links; transcripts treated as untrusted input; refuses with a fixed phrase |
 
 ## Evaluation
@@ -87,7 +114,7 @@ rare acronyms, and chunks that mix several topics in list-style videos.
 - [x] 2. Eval set + baseline metrics
 - [x] 3. LLM answers with timestamp citations and refusals
 - [x] 4. Hybrid search (BM25 + dense) and reranking
-- [ ] 5. FastAPI + async ingestion jobs (Redis/Arq)
+- [x] 5. FastAPI + async ingestion jobs (Redis/Arq)
 - [ ] 6. Frames / OCR for slide-heavy lectures
 - [ ] 7. Observability + cost tracking
 - [ ] 8. React UI with timestamp player

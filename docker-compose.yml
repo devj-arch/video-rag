@@ -7,3 +7,9 @@ services:
     volumes:
       - ./qdrant_storage:/qdrant/storage
     restart: unless-stopped
+
+  redis:  # job queue for background ingest (arq)
+    image: redis:7.4-alpine
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
