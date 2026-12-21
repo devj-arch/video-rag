@@ -2,10 +2,8 @@ import time
 
 import typer
 
-from videorag import ingest as ing
-from videorag.chunking import stage_chunk
 from videorag.config import get_settings
-from videorag.index import QdrantUnavailable, stage_index
+from videorag.index import QdrantUnavailable
 from videorag.models import fmt_ts
 from videorag.providers.llm import LLMUnavailable
 
@@ -21,37 +19,17 @@ def _root() -> None:
 def ingest(
     source: str = typer.Argument(..., help="YouTube URL or path to a local video/audio file"),
 ):
-    """Download/extract audio and transcribe it (cached under data/<video_id>/)."""
+    """Download, transcribe, chunk and index a video (each stage cached under data/<video_id>/)."""
+    from videorag.db import DB
+    from videorag.pipeline import run_ingest
+
     settings = get_settings()
 
-    meta = ing.resolve(source, settings)
-    dur = f" ({fmt_ts(meta.duration_s)})" if meta.duration_s else ""
-    typer.echo(f"[resolve]    {meta.video_id}  {meta.title!r}{dur}")
+    def show(stage: str, message: str) -> None:
+        if message:
+            typer.echo(f"[{stage}]".ljust(13) + message)
 
-    t0 = time.perf_counter()
-    wav = ing.stage_audio(meta, settings)
-    typer.echo(f"[audio]      {wav}  ({time.perf_counter() - t0:.1f}s)")
-
-    t0 = time.perf_counter()
-    tpath = ing.stage_transcribe(meta, wav, settings)
-    elapsed = time.perf_counter() - t0
-    transcript = ing.load_transcript(tpath)
-    rtf = f", {meta.duration_s / elapsed:.0f}x realtime" if meta.duration_s and elapsed > 1 else ""
-    typer.echo(
-        f"[transcribe] {tpath}  ({len(transcript.segments)} segments, "
-        f"lang={transcript.language}, {elapsed:.1f}s{rtf})"
-    )
-
-    cpath = stage_chunk(meta, transcript, settings)
-    n = cpath.read_text().count('"video_id"')
-    typer.echo(f"[chunk]      {cpath}  ({n} chunks)")
-
-    t0 = time.perf_counter()
-    n_pts, did = stage_index(meta, cpath, settings)
-    note = f"{time.perf_counter() - t0:.1f}s" if did else "already indexed"
-    typer.echo(
-        f"[index]      {settings.qdrant_collection} @ {settings.qdrant_url}  ({n_pts} points, {note})"
-    )
+    run_ingest(source, settings, DB(settings.db_path), on_stage=show)
 
 
 @app.command()

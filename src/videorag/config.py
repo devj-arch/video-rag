@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="VIDEORAG_", env_file=".env", extra="ignore")
 
     data_dir: Path = Path("data")
+    db_path: Path = Path("data/videorag.db")  # SQLite: video catalog + ingest jobs (step 5)
 
     # ASR
     asr_provider: str = "mlx-whisper"
@@ -47,6 +48,10 @@ class Settings(BaseSettings):
     llm_num_ctx: int = 8192  # Ollama silently truncates prompts longer than this
     llm_temperature: float = 0.0
     llm_max_tokens: int = 768
+
+    # API + background jobs (step 5)
+    redis_url: str = "redis://localhost:6379"
+    api_default_k: int = 5
 
     def video_dir(self, video_id: str) -> Path:
         return self.data_dir / video_id
