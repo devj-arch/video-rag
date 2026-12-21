@@ -106,6 +106,20 @@ def ask(
         )
 
 
+@app.command()
+def serve(
+    host: str = typer.Option("127.0.0.1", help="Bind address"),
+    port: int = typer.Option(8000, help="Port"),
+    warmup: bool = typer.Option(True, help="Load models at startup instead of on first request"),
+):
+    """Run the HTTP API (docs at /docs)."""
+    import uvicorn
+
+    from videorag.api import create_app
+
+    uvicorn.run(create_app(warmup=warmup), host=host, port=port)
+
+
 def main() -> None:
     try:
         app()
