@@ -6,6 +6,10 @@ every model sits behind a provider interface so free and paid options can be ben
 
 ## Quickstart
 
+Prerequisites: `ffmpeg`, Docker, [Ollama](https://ollama.com), and `deno` (`brew install deno`):
+yt-dlp needs a JS runtime to solve YouTube's download challenge, otherwise downloads fail with
+HTTP 403.
+
 ```bash
 uv sync
 docker compose up -d qdrant                          # vector DB, dashboard at http://localhost:6333/dashboard
