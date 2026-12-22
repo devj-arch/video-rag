@@ -128,3 +128,9 @@ def test_bm25_refreshes_after_new_video_is_indexed(db):
     db.upsert_video(VideoMeta(video_id="v2", title="New", source="u", kind="youtube"), 5)
     c.post("/search", json={"question": "q"})
     assert retriever.refreshes == 1
+
+
+def test_root_redirects_to_docs(db):
+    c, _ = client(db)
+    r = c.get("/", follow_redirects=False)
+    assert r.status_code == 307 and r.headers["location"] == "/docs"

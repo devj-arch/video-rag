@@ -117,16 +117,26 @@ def serve(
 
     from videorag.api import create_app
 
+    typer.echo(f"API docs: http://{host}:{port}/docs")
     uvicorn.run(create_app(warmup=warmup), host=host, port=port)
 
 
 @app.command()
 def worker():
     """Run the background ingest worker (needs Redis: docker compose up -d redis)."""
+    import logging.config
+
     from arq import run_worker
+    from arq.logs import default_log_config
 
     from videorag.worker import WorkerSettings
 
+    logging.config.dictConfig(default_log_config(verbose=True))  # job start/finish lines
+    settings = get_settings()
+    typer.echo(
+        f"worker: waiting for ingest jobs on {settings.redis_url} (Ctrl+C to stop).\n"
+        "Submit one with: POST /jobs/ingest or /jobs/upload (see http://localhost:8000/docs)"
+    )
     run_worker(WorkerSettings)
 
 

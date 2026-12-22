@@ -24,7 +24,7 @@ from typing import Literal
 import httpx
 from fastapi import FastAPI, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
 from videorag.answer import Source, generate_answer, to_sources
@@ -213,6 +213,10 @@ def create_app(
     def _check_video(video_id: str | None) -> None:
         if video_id is not None and svc.db.get_video(video_id) is None:
             raise HTTPException(404, f"Unknown video_id {video_id!r}")
+
+    @app.get("/", include_in_schema=False)
+    def root():
+        return RedirectResponse("/docs")  # no UI yet (step 8); send browsers to the API docs
 
     @app.get("/health")
     def health() -> dict:
